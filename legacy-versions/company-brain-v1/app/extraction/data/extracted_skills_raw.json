@@ -1,0 +1,2199 @@
+[
+  {
+    "skill_name": "open_support_ticket_on_behalf_of_customer",
+    "description": "Open a Support ticket on behalf of a customer via Zendesk Global Internal Request form for sensitive cases where asking the customer to open a ticket would aggravate the situation.",
+    "trigger": "Sensitive case where customer should not be asked to open a ticket themselves",
+    "prerequisites": [
+      "Access to Zendesk Global Internal Request form",
+      "Customer details and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Navigate to the Zendesk Global Internal Request form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form (https://gitlab-internal.zendesk.com/hc/en-us/requests/new?ticket_form_id=22783651259548)"
+      },
+      {
+        "step_number": 2,
+        "action": "Choose 'Customer Support Internal Requests'",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk form"
+      },
+      {
+        "step_number": 3,
+        "action": "In the 'What is this request concerning?' dropdown, select 'Create a support ticket on behalf of a prospect or customer'",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk form"
+      },
+      {
+        "step_number": 4,
+        "action": "Fill in all required fields with as much information as possible",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Adding organization support contacts",
+        "resolution": "Do NOT use this process. Customer should contact support team directly on their own."
+      },
+      {
+        "condition": "L&R Internal Requests",
+        "resolution": "Do NOT use this process."
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'In sensitive cases where asking a customer to open a ticket would aggravate a situation...'"
+  },
+  {
+    "skill_name": "unlock_premium_ultimate_features_self_managed_gdk",
+    "description": "Provision enterprise edition subscriptions for local or sandbox testing purposes for GitLab team members.",
+    "trigger": "Team member needs Premium/Ultimate features on self-managed or GDK for testing",
+    "prerequisites": [
+      "GitLab.com account",
+      "Access to staging Customers Portal",
+      "Test credit card information"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Sign in to the staging Customers Portal by selecting 'Continue with GitLab.com account' button",
+        "condition": null,
+        "actor": "Team Member",
+        "system_or_tool": "Staging Customers Portal (https://customers.staging.gitlab.com)"
+      },
+      {
+        "step_number": 2,
+        "action": "If no existing account, create one when prompted",
+        "condition": "No existing account",
+        "actor": "Team Member",
+        "system_or_tool": "Staging Customers Portal"
+      },
+      {
+        "step_number": 3,
+        "action": "Navigate directly to the purchase URL for the desired subscription (staging portal links redirect to pricing page)",
+        "condition": null,
+        "actor": "Team Member",
+        "system_or_tool": "Staging Customers Portal purchase URLs (documented at https://gitlab.com/gitlab-org/customers-gitlab-com/-/blob/main/doc/flows/self_service_flow_urls.md#new-subscription-purchase-links)"
+      },
+      {
+        "step_number": 4,
+        "action": "Purchase the subscription using a test credit card",
+        "condition": null,
+        "actor": "Team Member",
+        "system_or_tool": "Test credit card (https://gitlab.com/gitlab-org/customers-gitlab-com/#testing-credit-card-information)"
+      },
+      {
+        "step_number": 5,
+        "action": "Configure GitLab instance to use staging Customers Portal (required for Omnibus installs)",
+        "condition": "Omnibus install",
+        "actor": "Team Member",
+        "system_or_tool": "Omnibus configuration (https://docs.gitlab.com/omnibus/development/setup.html#use-customers-portal-staging-in-gitlab)"
+      },
+      {
+        "step_number": 6,
+        "action": "For GDK, no action required as environment points to staging Customers Portal by default",
+        "condition": "GDK environment",
+        "actor": "Team Member",
+        "system_or_tool": "GDK (default configuration)"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Self-provisioning not working",
+        "resolution": "Reach out to #s_fulfillment or #gdk for assistance"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'For local or sandbox testing purposes, GitLab team members can provision their own enterprise edition subscriptions...'"
+  },
+  {
+    "skill_name": "extend_almost_expired_saas_subscription",
+    "description": "Extend an almost expired SaaS subscription by creating a trial for the namespace (cannot extend actual subscription).",
+    "trigger": "Customer has a SaaS subscription that is almost expired or expired",
+    "prerequisites": [
+      "Customer has existing subscription",
+      "Access to internal request form: Customer Support Internal Requests form",
+      "SFDC link and additional context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Extend an (almost) expired subscription' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request - Support will create a trial for the namespace to use for extension",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Customer does not have a trial",
+        "resolution": "Cannot create trial for customer; direct them to initiate a normal trial first"
+      },
+      {
+        "condition": "Need to check what is included/excluded in trials",
+        "resolution": "Refer to https://about.gitlab.com/free-trial/#what-is-included-in-my-free-trial-what-is-excluded"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Extend an (almost) expired subscription - Use this when the customer has a subscription with us and is (almost) expired...'"
+  },
+  {
+    "skill_name": "investigate_incorrect_subscription_info",
+    "description": "Investigate incorrect subscription information including true-ups, subscription mismatches, namespace application issues, and seat usage counts.",
+    "trigger": "Customer reports incorrect subscription information",
+    "prerequisites": [
+      "Customer has existing subscription",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Investigate incorrect subscription info' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request for investigation",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Problems with true-ups, subscription mismatches, can't apply subscription to group/namespace, current seat usage counts",
+        "resolution": "All covered under this request type"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Investigate incorrect subscription info - Use this when the customer has a subscription with us and something is incorrect in their subscription information...'"
+  },
+  {
+    "skill_name": "reset_max_seats_for_qsr",
+    "description": "Reset max seats for QSR after approval to waive overage has been granted and documented via SFDC chatter.",
+    "trigger": "Approval to waive overage granted and documented in SFDC chatter",
+    "prerequisites": [
+      "Approval to waive overage granted",
+      "Documentation via SFDC chatter",
+      "Access to internal request form"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Verify approval to waive overage has been granted and documented via SFDC chatter",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 2,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Select 'Reset max seats for QSR' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Submit request to reset max seats",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Approval not yet documented in SFDC chatter",
+        "resolution": "Wait for documentation before filing request"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Reset max seats for QSR - Use this after approval to waive the overage has been granted and documented via SFDC chatter...'"
+  },
+  {
+    "skill_name": "saas_nfr_license_request",
+    "description": "Request a SaaS NFR subscription generation after ensuring the group on GitLab.com has started a trial.",
+    "trigger": "Need to generate SaaS NFR license for a group",
+    "prerequisites": [
+      "Group on GitLab.com has started a trial",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Ensure the group on GitLab.com has started a trial",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "GitLab.com"
+      },
+      {
+        "step_number": 2,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Select 'SaaS NFR license request' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Submit request for SaaS NFR subscription generation",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Group has not started a trial",
+        "resolution": "Have them initiate a normal trial first"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'SaaS NFR license request - Ensure the group on GitLab.com has started a trial, then use this option to request a SaaS NFR subscription generation.'"
+  },
+  {
+    "skill_name": "billing_entity_change",
+    "description": "Check whether the correct subscription is associated with the customer's group as part of a billing entity change process.",
+    "trigger": "Billing entity change process requires subscription verification",
+    "prerequisites": [
+      "Part of billing entity change process",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Billing Entity Change' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request to check subscription association",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 'Billing Entity Change - Use this as part of the process of a billing entity change, to check whether the correct subscription is associated with the customer's group.'"
+  },
+  {
+    "skill_name": "link_subscription_to_namespace",
+    "description": "Link a customer's subscription to a provided namespace after receiving written confirmation from account owner.",
+    "trigger": "Customer requests subscription linked to namespace",
+    "prerequisites": [
+      "Written confirmation from account owner to link subscription to namespace",
+      "Sales uploaded evidence to SFDC (Google Docs, Notes, & Attachments object)",
+      "Link to evidence in SFDC",
+      "Access to internal request form"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Receive written confirmation from account owner to link subscription to provided namespace",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Email/communication"
+      },
+      {
+        "step_number": 2,
+        "action": "Ensure sales uploads evidence to SFDC in Google Docs, Notes, & Attachments object section of customer's account record",
+        "condition": null,
+        "actor": "Sales",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 3,
+        "action": "Obtain link to evidence in SFDC",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 4,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Select 'Link Subscription to Namespace' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 6,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 7,
+        "action": "Submit request to link subscription to namespace",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "No written confirmation from account owner",
+        "resolution": "Cannot proceed without written confirmation"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Link Subscription to Namespace - Use this when a customer has contacted you to request that their subscription is linked to a provided namespace...'"
+  },
+  {
+    "skill_name": "extend_saas_trial",
+    "description": "Extend a SaaS trial for a customer whose namespace is on an active or expired trial (cannot create trial for customer).",
+    "trigger": "Customer's namespace is on a trial that is active or expired",
+    "prerequisites": [
+      "Customer has existing trial (active or expired)",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Extend a SaaS trial' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request to extend trial",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Customer does not have a trial",
+        "resolution": "Direct them to create one first; Support cannot create trial for customer"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Extend a SaaS trial - Use this when the customer's namespace is on a trial that is active/expired...'"
+  },
+  {
+    "skill_name": "change_existing_saas_trial_plan",
+    "description": "Make changes to the plan of a currently active SaaS trial including adding compute minutes, activating trial runners, or overriding credit card validation requirement.",
+    "trigger": "Need to modify an active SaaS trial plan",
+    "prerequisites": [
+      "Customer has active trial",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Change an existing SaaS trial plan' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request to change trial plan",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Customer does not have a trial",
+        "resolution": "Direct them to create one first; Support cannot create trial for customer"
+      },
+      {
+        "condition": "Number of users for GitLab.com trials",
+        "resolution": "Not restricted"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Change an existing SaaS trial plan - Use this when you want to make changes to the plan of a currently active trial...'"
+  },
+  {
+    "skill_name": "extend_almost_expired_self_managed_subscription",
+    "description": "Extend an almost expired self-managed license by creating a trial license (cannot extend actual license).",
+    "trigger": "Customer has a self-managed license that is almost expired or expired",
+    "prerequisites": [
+      "Customer has existing self-managed license",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Extend an (almost) expired subscription' option under Self-Managed License Related",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request - Support will create a trial license for extension",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Reference video available",
+        "resolution": "Watch 'How to extend an extension for an almost-expired subscription (self-managed)' at https://www.youtube.com/watch?v=g8k8PAUY2pM"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Extend an (almost) expired subscription - Use this when the customer has a license and is (almost) expired...'"
+  },
+  {
+    "skill_name": "resend_existing_license_to_email_on_license",
+    "description": "Resend a paid license to the contact email on the license when customer has not received it.",
+    "trigger": "Customer has not received a paid license that should have been sent",
+    "prerequisites": [
+      "Customer should have received a paid license",
+      "Check for Proof of Delivery first",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Check for Proof of Delivery prior to filing request",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Proof of Delivery process (https://gitlab.com/gitlab-org/customers-gitlab-com/-/blob/main/doc/flows/self_service_flow_urls.md#obtaining-proof-of-delivery-for-a-subscription)"
+      },
+      {
+        "step_number": 2,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Select 'Resend existing license to the email on the license' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Submit request to resend license to contact on license",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "License can only be resent to contact in the license",
+        "resolution": "Cannot send to other emails via this process"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Resend existing license to the email on the license - Use this when the customer has not received a paid license from us when they should have...'"
+  },
+  {
+    "skill_name": "forward_existing_license_to_different_email",
+    "description": "Request sending a license to a different user (not on the license) - requires customer to file ticket for contact change process, exemption for temporary license.",
+    "trigger": "Need to send license to email not on the license",
+    "prerequisites": [
+      "Customer must file a ticket for contact change process (except temporary license exemption)",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Ask customer to file a ticket to go through contact change process",
+        "condition": "Not a temporary license exemption",
+        "actor": "Support Agent",
+        "system_or_tool": "Support ticket system"
+      },
+      {
+        "step_number": 2,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Select 'Forward existing license to an email not on the license' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Submit request to forward license",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Temporary license exemption",
+        "resolution": "Can proceed without customer filing ticket for contact change"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Forward existing license to an email not on the license - Use this to request sending a license to a different user...'"
+  },
+  {
+    "skill_name": "generate_multi_year_license",
+    "description": "Request next year's license for a multi-year subscription after checking customer seat usage.",
+    "trigger": "Multi-year subscription requires next year's license generation",
+    "prerequisites": [
+      "Check with customer if they exceeded seat usage before opening request",
+      "Amend subscription as needed if seat usage exceeded",
+      "Support cannot waive true-ups or change SFDC",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Check with customer if they exceeded their seat usage",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Communication with customer"
+      },
+      {
+        "step_number": 2,
+        "action": "If seat usage exceeded, ensure subscription is amended as needed (Support cannot waive true-ups or change SFDC)",
+        "condition": "Seat usage exceeded",
+        "actor": "Support Agent/Sales",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 3,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Select 'Multi-year license needs to be generated' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 6,
+        "action": "Submit request to generate next year's license",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Support cannot waive true-ups or change anything in SFDC",
+        "resolution": "Must check and amend subscription before creating license"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Multi-year license needs to be generated - Use this to request the next year's license for a multi-year subscription to be created...'"
+  },
+  {
+    "skill_name": "self_managed_nfr_license_request",
+    "description": "Request Self-Managed NFR license generation.",
+    "trigger": "Need to generate Self-Managed NFR license",
+    "prerequisites": [
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Self-managed NFR license request' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request for Self-Managed NFR license generation",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 'Self-managed NFR license request - Use this for Self-Managed NFR license generation'"
+  },
+  {
+    "skill_name": "cloud_licensing_exemption",
+    "description": "Request Strict Cloud Licensing (SCL) exemption.",
+    "trigger": "Need Cloud Licensing exemption",
+    "prerequisites": [
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Cloud Licensing exemption' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request for SCL exemption",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Reference video available",
+        "resolution": "Watch 'How to submit a Cloud License Exemption Internal Request form' at https://www.youtube.com/watch?v=pvj59EhATIw"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Cloud Licensing exemption - Use this for SCL exemptions...'"
+  },
+  {
+    "skill_name": "problems_starting_new_self_managed_trial",
+    "description": "Handle cases where customer has no recent trial or subscription and cannot request trial themselves online.",
+    "trigger": "Customer cannot start a new self-managed trial themselves",
+    "prerequisites": [
+      "Customer has no recent trial or subscription",
+      "Customer cannot request trial online",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Problems starting a new Self-managed trial' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request for assistance with trial creation",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 'Problems starting a new Self-managed trial - Use this when the customer has no recent trial or subscription, and is not able to request the trial themselves online.'"
+  },
+  {
+    "skill_name": "modify_existing_self_managed_trial",
+    "description": "Make changes to number of users and/or plan of a currently active self-managed trial.",
+    "trigger": "Need to modify an active self-managed trial",
+    "prerequisites": [
+      "Customer has active self-managed trial",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Modify an existing Self-managed trial' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request to modify trial",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 'Modify an existing Self-managed trial - Use this when you want to make changes to the number of users and/or the plan of a currently active trial'"
+  },
+  {
+    "skill_name": "extend_existing_self_managed_trial",
+    "description": "Extend a self-managed trial that is almost expired.",
+    "trigger": "Customer's self-managed trial is almost expired",
+    "prerequisites": [
+      "Customer has active self-managed trial that is almost expired",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Extend an existing Self-managed trial' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request to extend trial",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 'Extend an existing Self-managed trial - Use this when the customer is on a trial that is (almost) expired.'"
+  },
+  {
+    "skill_name": "order_management_request",
+    "description": "Handle Order Management requests - ensure license information matches Salesforce opportunity.",
+    "trigger": "Order Management request needed",
+    "prerequisites": [
+      "License information must match Salesforce opportunity (Support cannot waive seats or Trueups)",
+      "Include summary of action requested in context field",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Verify license information matches Salesforce opportunity",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 2,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Select 'Order Management' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Fill in all form fields including SFDC link, additional context, and summary of action requested",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Submit Order Management request",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "License information does not match Salesforce opportunity",
+        "resolution": "Support cannot waive seats or Trueups; likely cannot generate license"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Order Management - Use this for Order Management requests...'"
+  },
+  {
+    "skill_name": "hacker_one_reporter_license",
+    "description": "Request a license be generated for a Hacker One reporter.",
+    "trigger": "Need to generate license for Hacker One reporter",
+    "prerequisites": [
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Hacker One Reporter License' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request for Hacker One reporter license generation",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 'Hacker One Reporter License - Use this to request a license be generated for a Hacker One reporter.'"
+  },
+  {
+    "skill_name": "report_provision_failure",
+    "description": "Fulfillment Provisioning team requests help from L&R support for provisioning failure.",
+    "trigger": "Provisioning failure requires L&R support assistance",
+    "prerequisites": [
+      "Fulfillment Provisioning team member",
+      "Detailed description of assistance required",
+      "Access to internal request form"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Fulfillment Provisioning Team",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Report a Provision Failure' option",
+        "condition": null,
+        "actor": "Fulfillment Provisioning Team",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Provide detailed description of the type of assistance required from L&R support team",
+        "condition": null,
+        "actor": "Fulfillment Provisioning Team",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Submit request for provisioning failure assistance",
+        "condition": null,
+        "actor": "Fulfillment Provisioning Team",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 'Report a Provision Failure - This form can be used by the Fulfillment Provisioning team to request help from L&R support when handling a Provisioning failure...'"
+  },
+  {
+    "skill_name": "wider_community_license",
+    "description": "Request a community license generation (manager approval required for licenses longer than 90 days).",
+    "trigger": "Need to generate a community license",
+    "prerequisites": [
+      "Manager approval required for licenses > 90 days",
+      "Approving manager's email must be provided",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 2,
+        "action": "Select 'Wider Community License' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "If license > 90 days, provide approving manager's email",
+        "condition": "License duration > 90 days",
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Submit request for community license generation",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "License > 90 days without manager approval email",
+        "resolution": "Ticket will be closed out"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Wider Community License - Use this to request a community license be generated...'"
+  },
+  {
+    "skill_name": "other_license_renewal_issues",
+    "description": "Handle any license & renewal issues where no other options fit (using this when an option exists will result in closure).",
+    "trigger": "License/renewal issue not covered by other specific request types",
+    "prerequisites": [
+      "No other specific request option fits the issue",
+      "Access to internal request form",
+      "SFDC link and context"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Verify no other specific request option exists for the issue",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form options"
+      },
+      {
+        "step_number": 2,
+        "action": "Open Customer Support Internal Requests form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk Global Internal Request form"
+      },
+      {
+        "step_number": 3,
+        "action": "Select 'Other License & Renewal issues' option",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 4,
+        "action": "Fill in all form fields including SFDC link and additional context",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      },
+      {
+        "step_number": 5,
+        "action": "Submit request for other license/renewal issue",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Internal request form"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Used when a specific option does exist",
+        "resolution": "Request will be closed and must be resubmitted using correct form"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Other License & Renewal issues - Use this for any license & renewal issues where no other options fit...'"
+  },
+  {
+    "skill_name": "enable_shared_organization_support_tickets",
+    "description": "Enable organization members to see all support tickets logged by their organization via Support Ops form.",
+    "trigger": "Organization wants all members to see all support tickets, or specific user wants to see/respond to all organization tickets",
+    "prerequisites": [
+      "Customer must submit Support ticket using Support Ops form",
+      "Access to Support Ops form"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Ask customer to submit a Support ticket using the Support Ops form",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Support Ops form (https://support.gitlab.com/hc/en-us/requests/new?ticket_form_id=360001801419)"
+      },
+      {
+        "step_number": 2,
+        "action": "In the 'Problem type' field, select 'Shared organization requests'",
+        "condition": null,
+        "actor": "Customer",
+        "system_or_tool": "Support Ops form"
+      },
+      {
+        "step_number": 3,
+        "action": "Once ticket is created, Support Ops will review and work on the ticket",
+        "condition": null,
+        "actor": "Support Ops",
+        "system_or_tool": "Zendesk"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Customer submits shared organization request using different Support form",
+        "resolution": "Change form to 'Support Ops' and select 'Shared organization requests' in Problem type field; Support Ops will review and ask followup questions if necessary"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'Users in an account I own would like more visibility into their organization's support tickets...'"
+  },
+  {
+    "skill_name": "add_organization_user_notes_zendesk",
+    "description": "Add important information about organization/user to Zendesk via MR to organization's file in gitlab-com/support/zendesk-global/organizations.",
+    "trigger": "Need to add important information to appear in tickets for organization/user",
+    "prerequisites": [
+      "Organization ID (from Zendesk organization URL)",
+      "Access to gitlab-com/support/zendesk-global/organizations repository",
+      "Information to add (SA name, preferred titles, multiple subscriptions, etc.)"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Locate organization's ID by copying from organization's URL in Zendesk",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "Zendesk"
+      },
+      {
+        "step_number": 2,
+        "action": "Search for organization's ID in the repository",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "GitLab repository (https://gitlab.com/gitlab-com/support/zendesk-global/organizations/-/tree/master/organizations)"
+      },
+      {
+        "step_number": 3,
+        "action": "Create a Merge Request with required changes to the relevant organization's file",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "GitLab MR"
+      },
+      {
+        "step_number": 4,
+        "action": "Indicate whether information is only valid for a specific period of time",
+        "condition": null,
+        "actor": "Support Agent",
+        "system_or_tool": "GitLab MR description"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Examples of notes: SA name, preferred titles, multiple subscriptions",
+        "resolution": "Include in MR"
+      }
+    ],
+    "source_reference": "Filtered Procedural Text: 'I want to add important information about the organization/user...'"
+  },
+  {
+    "skill_name": "submit_referral_greenhouse",
+    "description": "Submit a candidate referral through Greenhouse for an open position.",
+    "trigger": "Employee wants to refer a candidate for a job opening.",
+    "prerequisites": [
+      "Access to Greenhouse (https://gitlab.greenhouse.io/dashboard)",
+      "Candidate information (resume or LinkedIn profile)",
+      "Knowledge of the specific job opening"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Login to Greenhouse at https://gitlab.greenhouse.io/dashboard",
+        "condition": null,
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 2,
+        "action": "Click the 'Add a Referral' button in the top menu bar",
+        "condition": null,
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 3,
+        "action": "Fill in all required fields (marked with red asterisk) and as many non-required fields as possible",
+        "condition": null,
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 4,
+        "action": "Upload candidate's current resume or include LinkedIn profile link if no resume available",
+        "condition": "Resume available or LinkedIn profile exists",
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 5,
+        "action": "Select desired Job from dropdown ensuring no Office is selected",
+        "condition": "Job appears in dropdown",
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 6,
+        "action": "If desired vacancy not visible, remove all filters and try again",
+        "condition": "Job not visible in dropdown",
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 7,
+        "action": "Provide candidate's LinkedIn URL in Social media field (highly encouraged)",
+        "condition": "LinkedIn URL available",
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 8,
+        "action": "Click 'Add this referral' to submit",
+        "condition": "All required fields completed",
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 9,
+        "action": "Verify referral appears in 'My Referrals' section of dashboard",
+        "condition": "Submission successful",
+        "actor": "Employee/Referrer",
+        "system_or_tool": "Greenhouse"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Position not listed after removing filters",
+        "resolution": "Position is not available externally (high application volume, not ready for posting, or internal candidates only)"
+      }
+    ],
+    "source_reference": "How to Submit a Referral in Greenhouse section"
+  },
+  {
+    "skill_name": "process_referral_recruiter",
+    "description": "Review, action, and manage candidate referrals as a Talent Acquisition team member.",
+    "trigger": "New referral submitted in Greenhouse or referral requires action.",
+    "prerequisites": [
+      "Referral notifications turned on in Greenhouse for relevant roles",
+      "Access to Greenhouse",
+      "Access to referral rejection email template",
+      "Access to 'Position Filled' email template"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Ensure referral notifications are turned on in Greenhouse for your roles",
+        "condition": "Not already configured",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 2,
+        "action": "Review and action referrals within 5 business days of submission",
+        "condition": "New referral received",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 3,
+        "action": "If referral expressed interest in multiple roles, flag profile with relevant Recruiters to confirm best alignment",
+        "condition": "Candidate interested in multiple roles",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 4,
+        "action": "Determine appropriate action: Reject, Move to Qualified, or Progress to Screening",
+        "condition": "Referral reviewed",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 5,
+        "action": "If rejecting: Use referral rejection email template",
+        "condition": "Referral not suitable",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 6,
+        "action": "If moving to Qualified for Hiring Manager review: Only for second opinion, not as gate for all candidates",
+        "condition": "Referral aligns but needs second opinion",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 7,
+        "action": "If moving to Qualified due to late-stage candidates: Inform referral via email and referrer via DM",
+        "condition": "Role has late-stage candidates in process",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Email/Slack"
+      },
+      {
+        "step_number": 8,
+        "action": "If current candidates don't proceed: Revisit referral and progress if appropriate",
+        "condition": "Late-stage candidates fall through",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      },
+      {
+        "step_number": 9,
+        "action": "If role filled: Reject referral and send 'Position Filled' email template from personal email",
+        "condition": "Role filled",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Email"
+      },
+      {
+        "step_number": 10,
+        "action": "If proceeding with another candidate: Consider networking call to keep candidate for future roles (bandwidth permitting)",
+        "condition": "Candidate aligned but not selected",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Phone/Video"
+      },
+      {
+        "step_number": 11,
+        "action": "If progressing to screening: Move candidate to 'Screening' stage and reach out for initial conversation",
+        "condition": "Referral aligned to role",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Candidate attached to multiple requisitions",
+        "resolution": "Disposition in Greenhouse using rejection reason 'Moved Forward In Different Role' > click 'Reject and Don't Send Email'"
+      }
+    ],
+    "source_reference": "Expectations of Recruiter section"
+  },
+  {
+    "skill_name": "review_weekly_referral_report",
+    "description": "Review and action outstanding referrals using the Weekly Referral Report spreadsheet.",
+    "trigger": "Weekly referral report review cycle or need to check aging referrals.",
+    "prerequisites": [
+      "Access to Weekly Referral Report Google Sheet (https://docs.google.com/spreadsheets/d/18MU7LMql_j3SIbAXvfIN4bmS5ZtAyghSOt_nwOMk_wo/edit#gid=828364844)"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open the Weekly Referral Report Google Sheet",
+        "condition": null,
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Google Sheets"
+      },
+      {
+        "step_number": 2,
+        "action": "Review first tab showing summary of all referrals in Greenhouse by Recruiter",
+        "condition": null,
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Google Sheets"
+      },
+      {
+        "step_number": 3,
+        "action": "Pay close attention to referred candidates sitting for 5+ days (highlighted in yellow, orange, red)",
+        "condition": null,
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Google Sheets"
+      },
+      {
+        "step_number": 4,
+        "action": "Action outstanding candidates per referral processing procedures",
+        "condition": "Aging referrals identified",
+        "actor": "Recruiter/Talent Acquisition",
+        "system_or_tool": "Greenhouse"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Additional Considerations for the Talent Acquisition Team section"
+  },
+  {
+    "skill_name": "Annual Operating Plan Development",
+    "description": "End-to-end process for developing the Annual Operating Plan (AOP) including strategic alignment, financial modeling, target setting, and budget allocation.",
+    "trigger": "Annual planning cycle initiation (typically Q3 of prior fiscal year)",
+    "prerequisites": [
+      "Three-year strategy defined",
+      "Annual themes established",
+      "Executive team availability"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Align executive team on strategic priorities for the upcoming fiscal year",
+        "condition": null,
+        "actor": "Executive Team / CFO",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Prioritize efforts aligned with three-year strategy and annual themes",
+        "condition": null,
+        "actor": "Executive Team / FP&A",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Sign-off on financial priorities for the year",
+        "condition": null,
+        "actor": "CFO / CEO / Board",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Build bottoms-up integrated sales and marketing financial model with key assumptions documented for tracking",
+        "condition": null,
+        "actor": "FP&A / Sales / Marketing",
+        "system_or_tool": "Adaptive / Financial Model"
+      },
+      {
+        "step_number": 5,
+        "action": "Set targets agreed upon by Product, Marketing, and Sales",
+        "condition": null,
+        "actor": "Product / Marketing / Sales Leaders",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Review product investments vs expected revenue generation",
+        "condition": null,
+        "actor": "Product / FP&A",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Set expected amount for annual compensation increases",
+        "condition": null,
+        "actor": "Total Rewards / CFO",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Set targets for contributors on company-based performance plans",
+        "condition": null,
+        "actor": "Total Rewards / FP&A",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "Provide budget envelope to each e-group leader for headcount and program spend allocation",
+        "condition": null,
+        "actor": "CFO / FP&A",
+        "system_or_tool": "Adaptive"
+      },
+      {
+        "step_number": 10,
+        "action": "Generate expense plan based on headcount list, TBH list, and vendor-level spend list",
+        "condition": null,
+        "actor": "FP&A",
+        "system_or_tool": "Adaptive"
+      },
+      {
+        "step_number": 11,
+        "action": "Communicate headcount list to Talent Acquisition and proposed vendor list to Procurement (with POs for existing vendors)",
+        "condition": null,
+        "actor": "FP&A",
+        "system_or_tool": "Workday / Greenhouse / Procurement System"
+      },
+      {
+        "step_number": 12,
+        "action": "Generate and document key assumptions",
+        "condition": null,
+        "actor": "FP&A",
+        "system_or_tool": "Adaptive / Documentation"
+      },
+      {
+        "step_number": 13,
+        "action": "Show trending of key metrics as output of the Plan",
+        "condition": null,
+        "actor": "FP&A",
+        "system_or_tool": "Adaptive / BI Tools"
+      },
+      {
+        "step_number": 14,
+        "action": "Capture plans to drive key metrics",
+        "condition": null,
+        "actor": "Functional Leaders / FP&A",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 15,
+        "action": "Capture cross-functional dependencies of execution",
+        "condition": null,
+        "actor": "Functional Leaders / FP&A",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 16,
+        "action": "Document business plans for key drivers and initiatives (e.g., new products)",
+        "condition": null,
+        "actor": "Functional Leaders",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 17,
+        "action": "Revise and update annual sales compensation plan",
+        "condition": null,
+        "actor": "Sales / Total Rewards / FP&A",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 18,
+        "action": "Set annual quota assignments for revenue-producing roles",
+        "condition": null,
+        "actor": "Sales / FP&A",
+        "system_or_tool": "Adaptive / CRM"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Annual Planning Steps section"
+  },
+  {
+    "skill_name": "configure_docker_insecure_registry_rhel_fedora",
+    "description": "Configure Docker daemon to allow insecure registry 172.30.0.0/16 on RHEL or Fedora systems.",
+    "trigger": "Need to configure Docker insecure registry on RHEL/Fedora",
+    "prerequisites": [
+      "Root/sudo access",
+      "Docker installed"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Edit Docker configuration file",
+        "condition": "Open /etc/sysconfig/docker in editor",
+        "actor": "user",
+        "system_or_tool": "vi/nano"
+      },
+      {
+        "step_number": 2,
+        "action": "Add or uncomment insecure registry line",
+        "condition": "Set INSECURE_REGISTRY='--insecure-registry 172.30.0.0/16'",
+        "actor": "user",
+        "system_or_tool": "vi/nano"
+      },
+      {
+        "step_number": 3,
+        "action": "Restart Docker daemon",
+        "condition": "Run systemctl restart docker",
+        "actor": "user",
+        "system_or_tool": "systemctl"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: Configure the Docker daemon with an insecure registry parameter of `172.30.0.0/16` - In RHEL and Fedora..."
+  },
+  {
+    "skill_name": "configure_docker_insecure_registry_ubuntu",
+    "description": "Configure Docker daemon to allow insecure registry 172.30.0.0/16 on Ubuntu systems.",
+    "trigger": "Need to configure Docker insecure registry on Ubuntu",
+    "prerequisites": [
+      "Root/sudo access",
+      "Docker installed"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Edit Docker systemd service file",
+        "condition": "Open /lib/systemd/system/docker.service in editor",
+        "actor": "user",
+        "system_or_tool": "vi/nano"
+      },
+      {
+        "step_number": 2,
+        "action": "Modify ExecStart line to include insecure registry",
+        "condition": "Change ExecStart to: /usr/bin/dockerd --insecure-registry 172.30.0.0/16 -H fd://",
+        "actor": "user",
+        "system_or_tool": "vi/nano"
+      },
+      {
+        "step_number": 3,
+        "action": "Reload systemd daemon",
+        "condition": "Run systemctl daemon-reload",
+        "actor": "user",
+        "system_or_tool": "systemctl"
+      },
+      {
+        "step_number": 4,
+        "action": "Restart Docker daemon",
+        "condition": "Run systemctl restart docker",
+        "actor": "user",
+        "system_or_tool": "systemctl"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: In Ubuntu edit `/lib/systemd/system/docker.service` and edit the `ExecStart` line..."
+  },
+  {
+    "skill_name": "configure_docker_insecure_registry_docker_desktop",
+    "description": "Add insecure registry 172.30.0.0/16 via Docker Desktop GUI (Mac/Windows).",
+    "trigger": "Need to configure Docker insecure registry on Docker Desktop",
+    "prerequisites": [
+      "Docker Desktop installed and running"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Open Docker Desktop Preferences",
+        "condition": "From Docker menu in toolbar, select Preferences...",
+        "actor": "user",
+        "system_or_tool": "Docker Desktop GUI"
+      },
+      {
+        "step_number": 2,
+        "action": "Navigate to Advanced settings",
+        "condition": "Click on Advanced in the preferences dialog",
+        "actor": "user",
+        "system_or_tool": "Docker Desktop GUI"
+      },
+      {
+        "step_number": 3,
+        "action": "Add insecure registry entry",
+        "condition": "Under Insecure registries, click + icon, enter 172.30.0.0/16, press return",
+        "actor": "user",
+        "system_or_tool": "Docker Desktop GUI"
+      },
+      {
+        "step_number": 4,
+        "action": "Apply and restart Docker",
+        "condition": "Click Apply and Restart",
+        "actor": "user",
+        "system_or_tool": "Docker Desktop GUI"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: Once Docker is running, add an insecure registry of `172.30.0.0/16`: - From the Docker menu in the toolbar, select Preferences..."
+  },
+  {
+    "skill_name": "install_openshift_client_tools_linux",
+    "description": "Download, install, and verify OpenShift client tools (oc) on Linux.",
+    "trigger": "Need to install oc CLI on Linux",
+    "prerequisites": [
+      "Internet access",
+      "tar, curl available",
+      "sudo access"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Download and extract oc tools",
+        "condition": "Run curl -L https://github.com/openshift/origin/releases/download/v1.3.2/openshift-origin-client-tools-v1.3.2-ac1d579-linux-64bit.tar.gz | tar -xz",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Copy oc binary to PATH",
+        "condition": "Run sudo cp openshift-origin-client-tools-*/oc /usr/local/bin/.",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 3,
+        "action": "Verify installation",
+        "condition": "Run oc version",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: To install the tools, run the following from a terminal on the OpenShift host machine: 1. In a new directory, download and extract the tools: - Linux: ..."
+  },
+  {
+    "skill_name": "install_openshift_client_tools_mac",
+    "description": "Download, install, and verify OpenShift client tools (oc) on macOS.",
+    "trigger": "Need to install oc CLI on Mac",
+    "prerequisites": [
+      "Internet access",
+      "unzip, curl available",
+      "sudo access"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Download and extract oc tools",
+        "condition": "Run curl -L -O https://github.com/openshift/origin/releases/download/v1.3.2/openshift-origin-client-tools-v1.3.2-ac1d579-mac.zip && unzip openshift-origin-client-tools*",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Add oc to PATH",
+        "condition": "Run cd openshift-origin-client-tools-* && sudo chflags nohidden /private && sudo echo pwd >> /private/etc/paths.d/origin-paths && export PATH=$(pwd):$PATH",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 3,
+        "action": "Verify installation",
+        "condition": "Run oc version",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: - Mac: curl -L -O https://github.com/openshift/origin/releases/download/v1.3.2/openshift-origin-client-tools-v1.3.2-ac1d579-mac.zip unzip openshift-origin-client-tools* ..."
+  },
+  {
+    "skill_name": "install_oc_cluster_wrapper_linux",
+    "description": "Download, install, and verify oc-cluster-wrapper script on Linux.",
+    "trigger": "Need to install oc-cluster-wrapper on Linux",
+    "prerequisites": [
+      "Internet access",
+      "tar, curl available",
+      "bash"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Download and extract omnibus-gitlab archive",
+        "condition": "Run curl -L https://gitlab.com/gitlab-org/omnibus-gitlab/repository/archive.tar.gz?ref=i2ptest | tar -zx",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Add wrapper to PATH",
+        "condition": "Run cd omnibus-gitlab-* && echo \"export PATH=$(pwd)/docker/openshift/oc-cluster-wrapper:\\$PATH\" >> ~/.bashrc && export PATH=$(pwd)/docker/openshift/oc-cluster-wrapper:$PATH",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 3,
+        "action": "Verify installation",
+        "condition": "Run oc-cluster help",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 1. Get the setup script, in a new directory from your terminal: - Linux: curl -L https://gitlab.com/gitlab-org/omnibus-gitlab/repository/archive.tar.gz?ref=i2ptest | tar -zx ..."
+  },
+  {
+    "skill_name": "install_oc_cluster_wrapper_mac",
+    "description": "Download, install, and verify oc-cluster-wrapper script on macOS.",
+    "trigger": "Need to install oc-cluster-wrapper on Mac",
+    "prerequisites": [
+      "Internet access",
+      "unzip, curl available",
+      "sudo access"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Download and extract omnibus-gitlab archive",
+        "condition": "Run curl -L -O https://gitlab.com/gitlab-org/omnibus-gitlab/repository/archive.zip?ref=i2ptest && unzip archive.zip*",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Add wrapper to PATH",
+        "condition": "Run cd omnibus-gitlab-* && sudo echo $(pwd)/docker/openshift/oc-cluster-wrapper >> /private/etc/paths.d/origin-paths && export PATH=$(pwd)/docker/openshift/oc-cluster-wrapper:$PATH",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 3,
+        "action": "Verify installation",
+        "condition": "Run oc-cluster help",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: - Mac: curl -L -O https://gitlab.com/gitlab-org/omnibus-gitlab/repository/archive.zip?ref=i2ptest unzip archive.zip* ..."
+  },
+  {
+    "skill_name": "set_openshift_cluster_env_vars",
+    "description": "Set required environment variables for OpenShift cluster access.",
+    "trigger": "Need to configure OC_CLUSTER_PUBLIC_HOSTNAME and OC_CLUSTER_ROUTING_SUFFIX",
+    "prerequisites": [
+      "Terminal session"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Export public hostname",
+        "condition": "Run export OC_CLUSTER_PUBLIC_HOSTNAME=127.0.0.1.xip.io",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Export routing suffix",
+        "condition": "Run export OC_CLUSTER_ROUTING_SUFFIX=apps.127.0.0.1.xip.io",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 1. Find the public hostname and public IP you can use to access the cluster. And export them into your terminal. export OC_CLUSTER_PUBLIC_HOSTNAME=127.0.0.1.xip.io export OC_CLUSTER_ROUTING_SUFFIX=apps.127.0.0.1.xip.io"
+  },
+  {
+    "skill_name": "launch_openshift_cluster",
+    "description": "Start OpenShift cluster using oc-cluster up and access console.",
+    "trigger": "Need to launch OpenShift cluster",
+    "prerequisites": [
+      "oc-cluster-wrapper installed",
+      "Environment variables set",
+      "Docker configured with insecure registry"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Start cluster",
+        "condition": "Run oc-cluster up",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Access web console",
+        "condition": "Open https://<public-hostname>:8443 in browser, accept invalid certificate",
+        "actor": "user",
+        "system_or_tool": "browser"
+      },
+      {
+        "step_number": 3,
+        "action": "Login to OpenShift",
+        "condition": "Use username: developer, password: developer",
+        "actor": "user",
+        "system_or_tool": "browser"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 1. Launch the Cluster: oc-cluster up To access the console open `https://<your public hostname>:8443` in a browser tab. You will have to accept the invalid certificate. Then login to OpenShift using username: `developer` password: `developer`"
+  },
+  {
+    "skill_name": "install_gitlab_plugin",
+    "description": "Install GitLab plugin for oc-cluster.",
+    "trigger": "Need to install GitLab plugin",
+    "prerequisites": [
+      "oc-cluster-wrapper installed",
+      "Cluster not running or running"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Install plugin",
+        "condition": "Run oc-cluster plugin-install gitlab",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: 1. In your terminal, install the gitlab plugin: oc-cluster plugin-install gitlab"
+  },
+  {
+    "skill_name": "reinstall_gitlab_plugin",
+    "description": "Uninstall and reinstall GitLab plugin with environment variables set.",
+    "trigger": "Need to reinstall GitLab plugin",
+    "prerequisites": [
+      "oc-cluster-wrapper installed",
+      "Environment variables set"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Set environment variables",
+        "condition": "Run export OC_CLUSTER_PUBLIC_HOSTNAME=127.0.0.1.xip.io && export OC_CLUSTER_ROUTING_SUFFIX=apps.127.0.0.1.xip.io",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Uninstall existing plugin",
+        "condition": "Run oc-cluster plugin-uninstall gitlab",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 3,
+        "action": "Install plugin",
+        "condition": "Run oc-cluster plugin-install gitlab",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: This involves making sure the correct values are on your path: export OC_CLUSTER_PUBLIC_HOSTNAME=127.0.0.1.xip.io export OC_CLUSTER_ROUTING_SUFFIX=apps.127.0.0.1.xip.io And then running oc-cluster plugin-uninstall gitlab oc-cluster plugin-install gitlab"
+  },
+  {
+    "skill_name": "start_cluster_after_plugin_install",
+    "description": "Start OpenShift cluster after plugin installation with environment variables.",
+    "trigger": "Need to start cluster after plugin changes",
+    "prerequisites": [
+      "oc-cluster-wrapper installed",
+      "GitLab plugin installed",
+      "Environment variables set"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Set environment variables",
+        "condition": "Run export OC_CLUSTER_PUBLIC_HOSTNAME=127.0.0.1.xip.io && export OC_CLUSTER_ROUTING_SUFFIX=apps.127.0.0.1.xip.io",
+        "actor": "user",
+        "system_or_tool": "bash"
+      },
+      {
+        "step_number": 2,
+        "action": "Start cluster",
+        "condition": "Run oc-cluster up",
+        "actor": "user",
+        "system_or_tool": "bash"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Filtered Procedural Text: Once again the environment variables need to be set: export OC_CLUSTER_PUBLIC_HOSTNAME=127.0.0.1.xip.io export OC_CLUSTER_ROUTING_SUFFIX=apps.127.0.0.1.xip.io And then start up the instance: oc-cluster up"
+  },
+  {
+    "skill_name": "Monthly Account Renewal Date Review",
+    "description": "CSM reviews all accounts in Salesforce at the beginning of each month to identify upcoming renewals within six months.",
+    "trigger": "Beginning of each month",
+    "prerequisites": [
+      "Access to Salesforce",
+      "Assigned accounts in Salesforce"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Log into Salesforce",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 2,
+        "action": "Navigate to assigned accounts list",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 3,
+        "action": "Review renewal dates for all assigned accounts",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 4,
+        "action": "Identify accounts with renewal dates within six months",
+        "condition": "Renewal date <= 6 months from current date",
+        "actor": "CSM",
+        "system_or_tool": "Salesforce"
+      },
+      {
+        "step_number": 5,
+        "action": "Note renewal dates for accounts within six-month window",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Salesforce"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "At the beginning of each month a CSM should review their list of accounts in Salesforce and note the renewal dates for their accounts. If a renewal date is within six months..."
+  },
+  {
+    "skill_name": "Schedule Renewal Review Meetings",
+    "description": "CSM schedules two Renewal Review meetings with AE and Solutions Architect for accounts with renewals within six months.",
+    "trigger": "Identification of account with renewal date within six months",
+    "prerequisites": [
+      "Renewal date identified within 6 months",
+      "Access to calendar/scheduling tool",
+      "AE and SA availability"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Calculate first meeting date: 5 months before renewal date",
+        "condition": "Renewal date within 6 months",
+        "actor": "CSM",
+        "system_or_tool": "Calendar/Scheduling Tool"
+      },
+      {
+        "step_number": 2,
+        "action": "Schedule first 'Renewal Review' meeting with AE and Solutions Architect at 5-month mark",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Calendar/Scheduling Tool"
+      },
+      {
+        "step_number": 3,
+        "action": "Calculate second meeting date: 3 months before renewal date",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Calendar/Scheduling Tool"
+      },
+      {
+        "step_number": 4,
+        "action": "Schedule second 'Renewal Review' meeting with AE and Solutions Architect at 3-month mark",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Calendar/Scheduling Tool"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "If a renewal date is within six months the CSM should schedule two 'Renewal Review' meetings with the appropriate AE and Solutions Architect (SA). The first 'Renewal Review' meeting should be scheduled five months out from the renewal date and the second should be scheduled three months out from the renewal date."
+  },
+  {
+    "skill_name": "Conduct Renewal Review Meeting",
+    "description": "CSM leads Renewal Review meeting with AE and SA following standardized agenda to assess account health and renewal readiness.",
+    "trigger": "Scheduled Renewal Review meeting time (5 months and 3 months before renewal)",
+    "prerequisites": [
+      "Meeting scheduled with AE and SA",
+      "Access to Gainsight Timeline",
+      "Access to support ticketing system",
+      "Access to product utilization data",
+      "Access to customer news sources"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Review customer health score and changes over past few months using Gainsight Timeline",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Gainsight"
+      },
+      {
+        "step_number": 2,
+        "action": "Review support issues and underlying reasons for any escalations",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Support Ticketing System"
+      },
+      {
+        "step_number": 3,
+        "action": "Review high priority feature requests",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Feature Request System"
+      },
+      {
+        "step_number": 4,
+        "action": "Review customer's utilization of the product",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "Product Analytics/Utilization Dashboard"
+      },
+      {
+        "step_number": 5,
+        "action": "Review any changes in customer's budget or staffing",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "CRM/Account Notes"
+      },
+      {
+        "step_number": 6,
+        "action": "Review recent customer news (layoffs, acquisitions, etc.)",
+        "condition": null,
+        "actor": "CSM",
+        "system_or_tool": "News Monitoring Tool/Industry Sources"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "The agenda of a 'Renewal Review' meeting should include at least the following: 1. Review of the customer health score and any changes over the past few months - changes can be seen in the Timeline in Gainsight. 1. Review of support issues and the underlying reasons for any escalations. 1. Review of high priority feature requests. 1. Review of the customer's utilization of the product. 1. Review of any changes in customer's budget or staffing. 1. Review recent customer news (layofss, acquisitions, etc)"
+  }
+]

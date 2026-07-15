@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  postgres_new:
+    image: postgres:15
+    container_name: company-brain-pg-v2
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+      POSTGRES_DB: doc_store
+    ports:
+      - "5433:5432"  # Maps internal 5432 to external 5433 to avoid conflicts
+    volumes:
+      - postgres_data_v2:/var/lib/postgresql/data
+
+  qdrant_new:
+    image: qdrant/qdrant:latest
+    container_name: company-brain-qdrant-v2
+    ports:
+      - "6335:6333"  # Maps internal HTTP 6333 to external 6335
+      - "6336:6334"  # Maps internal GRPC 6334 to external 6336
+    volumes:
+      - qdrant_data_v2:/qdrant/storage
+
+volumes:
+  postgres_data_v2:
+  qdrant_data_v2:

@@ -1,0 +1,25 @@
+services:
+  postgres_v3:
+    image: postgres:15
+    container_name: company-brain-pg-v3
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+      POSTGRES_DB: doc_store_v3
+    ports:
+      - "5434:5432"  # 🆕 Port 5434 for v3 isolation
+    volumes:
+      - postgres_data_v3:/var/lib/postgresql/data
+
+  qdrant_v3:
+    image: qdrant/qdrant:latest
+    container_name: company-brain-qdrant-v3
+    ports:
+      - "6337:6333"  # 🆕 Port 6337 for v3 HTTP isolation
+      - "6338:6334"  # 🆕 Port 6338 for v3 GRPC isolation
+    volumes:
+      - qdrant_data_v3:/qdrant/storage
+
+volumes:
+  postgres_data_v3:
+  qdrant_data_v3:

@@ -1,0 +1,4199 @@
+[
+  {
+    "skill_name": "Handle Gift Offer",
+    "description": "Procedure for faculty/staff to handle offers of gifts/advantages in accordance with institutional policy.",
+    "trigger": "When a gift or advantage is offered to an employee.",
+    "prerequisites": [
+      "Employee is offered a gift or advantage."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Politely decline the offer and communicate that acceptance is not permitted per institutional policy.",
+        "condition": "Gift offered to employee.",
+        "actor": "Faculty/Staff Member",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "If presenter is insistent, inform them the gift will not be retained but forwarded to the University's 'Gift Bank'.",
+        "condition": "Presenter insists after initial decline.",
+        "actor": "Faculty/Staff Member",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Report the received gift to the department head in writing immediately.",
+        "condition": "Gift received.",
+        "actor": "Faculty/Staff Member",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Forward the gift to the 'Gift Bank' maintained by the Internal Audit Department.",
+        "condition": "Gift reported to department head.",
+        "actor": "Faculty/Staff Member",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3)(d)-(e)"
+  },
+  {
+    "skill_name": "Recruit Regular Faculty",
+    "description": "Standard recruitment and selection process for regular faculty appointments.",
+    "trigger": "Approved job requisition for a regular faculty position.",
+    "prerequisites": [
+      "Approved job requisition with job description."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Initiate job requisition with job description and send to Head of Department/Chairman/Section Head.",
+        "condition": "Need for hiring identified.",
+        "actor": "Initiator",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "HoD discusses and agrees on need, post, grade matching, and budget provision with Immediate Authority.",
+        "condition": "Job requisition received by HoD.",
+        "actor": "Head of Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "HoD submits requisition to Dean/Registrar or next authority for review.",
+        "condition": "Internal agreement reached.",
+        "actor": "Head of Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Competent Authority reviews and approves or declines the requisition.",
+        "condition": "Requisition submitted to Competent Authority.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "HR receives approved job requisition and assigns a requisition number to initiate recruitment process.",
+        "condition": "Requisition approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Advertise the position as per standard process.",
+        "condition": "Requisition number assigned.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Receive applications online through careers.iba-suk.edu.pk with required documents by deadline.",
+        "condition": "Advertisement published.",
+        "actor": "Candidates",
+        "system_or_tool": "Online portal"
+      },
+      {
+        "step_number": 8,
+        "action": "HR initially reviews all applicants against standard criteria (advertisement/HEC criteria) and submits comprehensive detail sheet.",
+        "condition": "Applications received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "Forward research work of Professor/Associate Professor applicants to ORIC for verification and authenticity evaluation.",
+        "condition": "Applicants for Professor/Associate Professor positions.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 10,
+        "action": "Forward research work to three subject-wise reviewers for feedback on quality.",
+        "condition": "ORIC evaluation completed.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 11,
+        "action": "Record all assessments and submit complete candidate list to Competent Authority for final approval.",
+        "condition": "All evaluations completed.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 12,
+        "action": "Competent Authority reviews and approves final list for next recruitment stage.",
+        "condition": "Candidate list submitted.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 13,
+        "action": "Call shortlisted candidates for written test (Instructor, Lab Engineers, Lecturer) and trial lecture (Assistant Professor, Associate Professor, Professor).",
+        "condition": "Final list approved.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 14,
+        "action": "Conduct Expert Jury assessment (trial lecture) per SOP.",
+        "condition": "Candidates called for trial lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 15,
+        "action": "Conduct structured job interview before Selection Board/Committee.",
+        "condition": "Jury assessment completed.",
+        "actor": "Selection Board/Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 16,
+        "action": "Selection Board/Committee reviews and recommends candidates per order of merit based on written test, jury report, and interview.",
+        "condition": "Interviews completed.",
+        "actor": "Selection Board/Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 17,
+        "action": "Make offer of appointment on standard format with defined terms and conditions to successful candidate per merit list approved by Competent Authority.",
+        "condition": "Recommendation approved.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 18,
+        "action": "Obtain written acceptance of appointment within 15 days (extendable by Competent Authority).",
+        "condition": "Offer issued.",
+        "actor": "Candidate",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 19,
+        "action": "Verify candidate's credentials from relevant educational institute/HEC/third party before joining.",
+        "condition": "Offer accepted.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 20,
+        "action": "Employee joins duty and submits No Dues/Clearance Form/Relieving Letter from previous organization, attested documents, and medical certificate.",
+        "condition": "Credentials verified.",
+        "actor": "New Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 21,
+        "action": "Undergo pre-employment physical examination; HR provides letter to Senior Civil Surgeon; medical board issues fitness certificate.",
+        "condition": "Joining formalities initiated.",
+        "actor": "Candidate/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 22,
+        "action": "HR and immediate supervisor prepare Job Description, submit for approval, share with employee, and maintain in personnel file.",
+        "condition": "Employee joined.",
+        "actor": "HR Department/Supervisor",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [
+      {
+        "condition": "Selection Board not met within 12 months of closing date",
+        "resolution": "Post shall be re-advertised; Competent Authority may extend validity up to 18 months with justification."
+      },
+      {
+        "condition": "Incomplete application",
+        "resolution": "Application rejected; intimation sent via email/SMS; failure to respond leads to rejection."
+      }
+    ],
+    "source_reference": "Sections (i)(a), 8.1, 8.2(h), 8.3(b)(f), 8.4.1, 8.6, 8.6.1, 8.7, 8.8, 8.9, (3) Joining Date, (4) Medical Fitness Certificate, (10)(c)"
+  },
+  {
+    "skill_name": "Recruit Fixed/Contract Faculty",
+    "description": "Recruitment process for faculty on fixed period or contractual basis as per urgent departmental need.",
+    "trigger": "Urgent need identified by Academic Department/Faculty with approved job requisition.",
+    "prerequisites": [
+      "Approved job requisition for fixed/contract position."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Follow standard recruitment and selection process: Job requisition, Application submission, Application screening, Job written test, Expert Evaluation, Job Interview (whichever applicable).",
+        "condition": "Approved job requisition received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Process as per rules prescribed from time to time.",
+        "condition": "Ongoing recruitment.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (ii)(a)"
+  },
+  {
+    "skill_name": "Engage Visiting/Adjunct Faculty",
+    "description": "Policy and procedure for engaging visiting faculty in various departments.",
+    "trigger": "Departmental need for visiting faculty identified.",
+    "prerequisites": [
+      "HoD/Coordinator justification or CV of distinguished professor with consent."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HoD/Coordinator submits need for visiting faculty with full justification for approval to Vice Chancellor.",
+        "condition": "Need identified (case a(i)).",
+        "actor": "HoD/Coordinator",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "HoD/Coordinator submits CV of distinguished professor/person from industry (not below Manager/HoD level) with consent for approval to Vice Chancellor.",
+        "condition": "Specific candidate identified (case a(ii)).",
+        "actor": "HoD/Coordinator",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "For case a(ii): Registrar/HR issues offer letter on prescribed format subject to Expert Jury recommendation based on Demo Lecture and Competent Authority approval.",
+        "condition": "VC approval received for specific candidate.",
+        "actor": "Registrar/HR Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "For case a(i): After Competent Authority approval, Registrar/HR launches advertisement or calls for CVs via email/online portal.",
+        "condition": "VC approval received for general need.",
+        "actor": "Registrar/HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Shortlisted candidates deliver demo before Expert Jury and appear in interview before Selection Committee.",
+        "condition": "Applications received and shortlisted.",
+        "actor": "Candidates/Expert Jury/Selection Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "After Selection Committee recommendation, issue Offer Letter/Temporary Engagement Letter for specific subject/semester with terms and conditions.",
+        "condition": "Candidate recommended.",
+        "actor": "Registrar/HR Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Upon acceptance of terms, issue formal Office Order in favor of engaged visiting faculty.",
+        "condition": "Offer accepted.",
+        "actor": "Registrar/HR Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (iii)(e)(i-vii)"
+  },
+  {
+    "skill_name": "Appoint Research Associate/Assistant/Professional",
+    "description": "Recruitment process for research project positions.",
+    "trigger": "Requisition from concerned HoD or Project Supervisor.",
+    "prerequisites": [
+      "Requisition from HoD/Project Supervisor."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Make standard advertisement for internal and external candidates to compete for project positions.",
+        "condition": "Requisition received.",
+        "actor": "HR/Relevant Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Ensure no direct appointment is made; only special provision with urgency details and Competent Authority approval through proper channel.",
+        "condition": "Standard process followed.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (iv)(b)"
+  },
+  {
+    "skill_name": "Appoint Professor of Practice",
+    "description": "Appointment process for Professor of Practice following Visiting Faculty process with one-year contract.",
+    "trigger": "Need for Professor of Practice identified.",
+    "prerequisites": [
+      "Approved job requisition."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Follow same process as Visiting Faculty appointment.",
+        "condition": "Requisition approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Appoint initially for one year on purely contract basis (extendable) subject to need and performance.",
+        "condition": "Selection completed.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (v)(b)"
+  },
+  {
+    "skill_name": "Recruit Regular Professional Staff",
+    "description": "Standard recruitment and selection process for regular professional staff.",
+    "trigger": "Approved job requisition for regular professional staff position.",
+    "prerequisites": [
+      "Approved job requisition with job description."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Follow standard recruitment process: Job requisition, Application submission, Application screening, Job written test, Expert Evaluation/Practical Test, Job Interview (whichever applicable).",
+        "condition": "Requisition approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Process as per rules prescribed from time to time.",
+        "condition": "Ongoing recruitment.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 3(a)"
+  },
+  {
+    "skill_name": "Recruit Contract Professional Staff",
+    "description": "Recruitment process for professional staff on fixed period or contractual basis.",
+    "trigger": "Urgent need of Department/Section with approved job requisition.",
+    "prerequisites": [
+      "Approved job requisition."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Follow standard recruitment and selection process: Job requisition, Application submission, Application screening, Job written test, Expert Evaluation/Practical Test, Job Interview (whichever applicable).",
+        "condition": "Requisition approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Process as per rules prescribed from time to time.",
+        "condition": "Ongoing recruitment.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (ii)(a) under Professional Staff"
+  },
+  {
+    "skill_name": "Hire Daily Wages Staff",
+    "description": "Hiring process for daily wages staff for periodic operational activities.",
+    "trigger": "HoD submits job requisition for daily wages staff.",
+    "prerequisites": [
+      "HoD job requisition approved by Competent Authority."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HoD submits job requisition with Competent Authority for daily wages staff.",
+        "condition": "Need identified.",
+        "actor": "HoD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Once approved, HR reviews CV databank or calls for applications.",
+        "condition": "Requisition approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Review received applications and shortlist for short interview through Selection Committee.",
+        "condition": "Applications received.",
+        "actor": "HR/Selection Committee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (v)(a) under Professional Staff"
+  },
+  {
+    "skill_name": "Process Job Requisition",
+    "description": "End-to-end process for creating, reviewing, and approving job requisitions for all employee types.",
+    "trigger": "Initiator identifies need for hiring.",
+    "prerequisites": [
+      "Job description prepared."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Initiator prepares Job Requisition with Job Description and sends to HoD/Chairman/Section Head.",
+        "condition": "Hiring need identified.",
+        "actor": "Initiator",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "HoD discusses and agrees on need, post, grade matching, and budget provision with Immediate Authority.",
+        "condition": "Requisition received by HoD.",
+        "actor": "Head of Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "HoD submits requisition to Dean/Registrar or next authority for review.",
+        "condition": "Internal agreement reached.",
+        "actor": "Head of Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Competent Authority reviews and approves or declines the requisition.",
+        "condition": "Requisition submitted to Competent Authority.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "HR receives approved job requisition and assigns a requisition number to initiate recruitment process.",
+        "condition": "Requisition approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.1(a)"
+  },
+  {
+    "skill_name": "Manage Job Advertisement Validity",
+    "description": "Rules for re-advertisement and extension of advertisement validity.",
+    "trigger": "Selection Board/Committee has not met within 12 months of application closing date.",
+    "prerequisites": [
+      "Advertisement published and closing date passed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Ordinarily re-advertise the post if Selection Board/Committee has not met within 12 months w.e.f. closing date.",
+        "condition": "12 months lapsed without Selection Board meeting.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Competent Authority may extend validity for another 6 months on HR request with justification.",
+        "condition": "Circumstances necessitate extension.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Ensure validity is not extended beyond 18 months w.e.f. closing date in any case.",
+        "condition": "Extension considered.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.2(h)"
+  },
+  {
+    "skill_name": "Submit Job Application",
+    "description": "Candidate application submission process and handling of incomplete applications.",
+    "trigger": "Job advertisement published.",
+    "prerequisites": [
+      "Candidate meets advertised criteria."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Eligible candidates apply online at careers.iba-suk.edu.pk and send printed application with academic documents, experience letters, updated CV, two photos, and challan by deadline.",
+        "condition": "Advertisement open.",
+        "actor": "Candidate",
+        "system_or_tool": "Online portal"
+      },
+      {
+        "step_number": 2,
+        "action": "HR rejects incomplete applications (missing educational documents, experience letters, NOC, challan).",
+        "condition": "Incomplete application received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Send intimation of compliance via email/SMS to applicant with incomplete application to apprise them of missing documents.",
+        "condition": "Incomplete application identified.",
+        "actor": "HR Department",
+        "system_or_tool": "Email/SMS"
+      },
+      {
+        "step_number": 4,
+        "action": "If applicant fails to respond to HR call, application stands rejected.",
+        "condition": "No response to intimation.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.3(b)(f)"
+  },
+  {
+    "skill_name": "Screen Faculty Applicants",
+    "description": "Detailed screening process for faculty positions including research verification and reviewer feedback.",
+    "trigger": "Applications received for faculty positions.",
+    "prerequisites": [
+      "Applications submitted per advertisement."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR initially reviews all applicants against standard criteria (advertisement/HEC) and submits comprehensive detail sheet.",
+        "condition": "Applications received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Process online shortlisting to list candidates for further assessment.",
+        "condition": "Initial review done.",
+        "actor": "HR Department",
+        "system_or_tool": "Online system"
+      },
+      {
+        "step_number": 3,
+        "action": "Forward research work of Professor/Associate Professor applicants to ORIC for verification and authenticity evaluation.",
+        "condition": "Applicants for Professor/Associate Professor.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "ORIC evaluates research work and contributions; submits detailed report to HR.",
+        "condition": "Research work forwarded.",
+        "actor": "ORIC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "HR assesses relevancy of professional experience.",
+        "condition": "ORIC report received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Forward research work to three subject-wise reviewers with CV and comments for feedback on quality.",
+        "condition": "ORIC evaluation done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Seek reviewer proposals from senior faculty or HoDs.",
+        "condition": "Reviewers needed.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Record all assessments and submit complete candidate list to Competent Authority for final approval.",
+        "condition": "All evaluations completed.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "Competent Authority reviews and approves final list for next recruitment stage.",
+        "condition": "List submitted.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 10,
+        "action": "Call shortlisted candidates for written test (Instructor, Lab Engineers, Lecturer) and trial lecture call letter (Assistant Professor, Associate Professor, Professor).",
+        "condition": "Final list approved.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.4.1(b)(h-k)"
+  },
+  {
+    "skill_name": "Screen Professional Staff Applicants",
+    "description": "Screening process for professional staff positions evaluating qualification, experience, and characteristics.",
+    "trigger": "Applications received for professional staff positions.",
+    "prerequisites": [
+      "Applications submitted per advertisement."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR initially reviews all applicants against standard criteria to find most qualified candidates.",
+        "condition": "Applications received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Process online/manual shortlisting to screen and evaluate candidates on qualification, experience, service, personal characteristics.",
+        "condition": "Initial review done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Eliminate ineligible candidates who do not meet basic requirements; withdraw unqualified applications from pool.",
+        "condition": "Screening done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Inform qualified candidates of next selection steps.",
+        "condition": "Shortlisting done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Call shortlisted candidates for written test (BPS-01 to BPS-17) and interview call letter (BPS-18 and above) based on approved final list.",
+        "condition": "Final list approved by Competent Authority.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.4.2(a)(b)(d)"
+  },
+  {
+    "skill_name": "Conduct General Applicant Screening",
+    "description": "General screening rules including preliminary assessments and background checks.",
+    "trigger": "Screening process initiated for any position.",
+    "prerequisites": [
+      "Eligible candidates identified."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Conduct preliminary assessment: telephonic screening interview, in-person interview, video interview.",
+        "condition": "Candidates shortlisted.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Verify candidate credit history, education credentials, prior work experience.",
+        "condition": "Preliminary assessment done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Conduct criminal background checks and reference checks.",
+        "condition": "Credential verification done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Assess applicant employment record and relevancy of professional experience to screen out ineligible candidates and determine suitability.",
+        "condition": "Background checks done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.4.3(c)"
+  },
+  {
+    "skill_name": "Conduct Expert Jury Faculty Assessment (SOP)",
+    "description": "Standard operating procedure for Expert Jury to assess faculty job applicants through trial lecture.",
+    "trigger": "Shortlisted candidates for faculty positions ready for trial lecture.",
+    "prerequisites": [
+      "Competent Authority selects Expert Jury of at least three senior faculty members."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Expert Jury evaluates academic ability by listening to presentation/trial lecture.",
+        "condition": "Jury constituted.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Assess standard key competencies per evaluation sheet rating criteria.",
+        "condition": "Trial lecture conducted.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation sheet"
+      },
+      {
+        "step_number": 3,
+        "action": "Give equal attention to teaching skills and academic/artistic/professional skills.",
+        "condition": "Assessment in progress.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "If necessary, arrange trial lecture for senior students to seek their view on candidate's communication and teaching ability.",
+        "condition": "Deemed necessary.",
+        "actor": "Expert Jury/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Follow trial lecture structure: (1) Brief Introduction by Candidate, (2) Trial Lecture (20-30 minutes), (3) Questions from Jury (each member asks 3-4 questions).",
+        "condition": "Trial lecture scheduled.",
+        "actor": "Expert Jury/Candidate",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "HR/Registrar office determines final merit list after Competent Authority approval.",
+        "condition": "All assessments completed.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.6, 1. METHOD OF ASSESSMENT"
+  },
+  {
+    "skill_name": "Execute Expert Jury Responsibilities",
+    "description": "Duties and conduct expectations for Expert Jury members during faculty assessment.",
+    "trigger": "Expert Jury constituted and trial lectures scheduled.",
+    "prerequisites": [
+      "Jury members selected and briefed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Conduct trial lecture for shortlisted candidates as per given list.",
+        "condition": "Schedule received.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Assess candidate's ability to deliver and teach relevant subject/course.",
+        "condition": "During trial lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Analyze candidate's competencies per evaluation sheet.",
+        "condition": "During trial lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation sheet"
+      },
+      {
+        "step_number": 4,
+        "action": "Measure candidate's persuasiveness in transferring knowledge, ideas, and content.",
+        "condition": "During trial lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Rate teaching style, class management, class contact, engaging personality.",
+        "condition": "During trial lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation sheet"
+      },
+      {
+        "step_number": 6,
+        "action": "Come prepared with set of questions in relevant subject/area.",
+        "condition": "Before trial lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Fill Trial Lecture evaluation sheet and hand over to HR/Registrar office representative.",
+        "condition": "After trial lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation sheet"
+      },
+      {
+        "step_number": 8,
+        "action": "Do not talk, discuss, or comment on trial lecture during or after assessment.",
+        "condition": "Always.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "Remain impartial; avoid personal discussion during formal session.",
+        "condition": "Always.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 10,
+        "action": "Keep all content, information, discussion, comments, marks, scores confidential and secret.",
+        "condition": "Always.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 11,
+        "action": "Do not comment on recruitment process, content, procedure unless important communication is made.",
+        "condition": "Always.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 12,
+        "action": "Prepare confidential evaluation report on standard format based on presentation/trial lecture.",
+        "condition": "After assessment.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Standard format"
+      },
+      {
+        "step_number": 13,
+        "action": "Apply standard passing criteria of minimum 50% (special cases may defer).",
+        "condition": "Evaluation done.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 14,
+        "action": "Announce list of shortlisted candidates per standard criteria; add report to candidate file for interview.",
+        "condition": "Results finalized.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.6, 2. RESPONSIBILITIES OF JURY"
+  },
+  {
+    "skill_name": "Conduct Faculty Evaluation by Expert Jury (Detailed)",
+    "description": "Detailed faculty evaluation process with expanded competencies, 30-45 minute lecture, and 60% passing criteria.",
+    "trigger": "Shortlisted faculty candidates for detailed evaluation.",
+    "prerequisites": [
+      "HoD recommends Expert Jury of at least three senior faculty; Competent Authority approves."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Expert Jury evaluates academic ability via presentation/trial lecture.",
+        "condition": "Jury approved.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Assess standard key competencies per evaluation sheet (may be updated per position requirements).",
+        "condition": "Evaluation sheet provided.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation sheet"
+      },
+      {
+        "step_number": 3,
+        "action": "Qualify candidates demonstrating both academic/artistic and teaching skills; equal weight to both.",
+        "condition": "Assessment in progress.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "If necessary, arrange trial lecture for senior students to assess communication and teaching ability.",
+        "condition": "Deemed necessary.",
+        "actor": "Expert Jury/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Follow trial lecture structure: (1) Brief Introduction, (2) Trial Lecture (30-45 minutes), (3) Questions from Jury (each member asks 3-4 relevant questions).",
+        "condition": "Lecture scheduled.",
+        "actor": "Expert Jury/Candidate",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Perform duties: conduct lecture, assess delivery/teaching ability, analyze competencies, measure persuasiveness, rate teaching style, acquired skills, technical skills, communication, job knowledge, field knowledge, future ambitions, willingness for teaching career, relevancy of past experience, shortcomings, limitations, interpersonal skills, alignment with vision/mission, attitude towards learning, scholarly impact, research productivity, research interest, supervisory role, class management, class contact, teaching philosophy, engaging personality.",
+        "condition": "During evaluation.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation sheet"
+      },
+      {
+        "step_number": 7,
+        "action": "Come prepared with questions in relevant subject/area.",
+        "condition": "Before lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Fill evaluation sheet and hand over to HR/Registrar representative.",
+        "condition": "After lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation sheet"
+      },
+      {
+        "step_number": 9,
+        "action": "Complete candidate evaluation forms with numerical rating 01-05 scale and comments; rank overall suitability.",
+        "condition": "After lecture.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Evaluation form"
+      },
+      {
+        "step_number": 10,
+        "action": "Form comparative sheet for order of merit; all comparatives approved by Competent Authority before announcing results on website.",
+        "condition": "All evaluations done.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 11,
+        "action": "Maintain confidentiality: no discussion/comment during/after assessment; remain impartial; keep all material secret; no comment on recruitment process.",
+        "condition": "Always.",
+        "actor": "Expert Jury",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 12,
+        "action": "Prepare confidential evaluation report on standard format.",
+        "condition": "After assessment.",
+        "actor": "Expert Jury",
+        "system_or_tool": "Standard format"
+      },
+      {
+        "step_number": 13,
+        "action": "Apply standard passing criteria of minimum 60% (special cases with Competent Authority approval may defer but not below 50%; otherwise re-advertise).",
+        "condition": "Evaluation done.",
+        "actor": "Expert Jury/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 14,
+        "action": "Provide list of shortlisted candidates per criteria; add report to candidate file for interview.",
+        "condition": "Results finalized.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.6.1(a-k)"
+  },
+  {
+    "skill_name": "Conduct Structured Job Interview",
+    "description": "Formal interview process for shortlisted candidates after jury assessment.",
+    "trigger": "Candidates shortlisted after Expert Jury assessment.",
+    "prerequisites": [
+      "Jury assessment report available."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Call shortlisted candidates for formal interview before Selection Board or Selection Committee.",
+        "condition": "Jury assessment completed.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Selection Board/Committee reviews and recommends candidates per order of merit based on written test result, jury assessment report, and overall interview performance.",
+        "condition": "Interviews conducted.",
+        "actor": "Selection Board/Committee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.7(a)(d)"
+  },
+  {
+    "skill_name": "Conduct Direct Interview",
+    "description": "Direct recruitment interview process for potential candidates based on organizational need.",
+    "trigger": "Competent Authority identifies need for direct recruitment.",
+    "prerequisites": [
+      "Candidate profile, experience, educational background reviewed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Call candidate for direct interview based on organizational need, profile, experience, education.",
+        "condition": "Direct recruitment initiated.",
+        "actor": "Competent Authority/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Competent Authority forms Selection Committee to review and suggest with overall assessment.",
+        "condition": "Interview scheduled.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Subject to satisfactory interview performance, keep selected candidate on purely contract basis for specified period.",
+        "condition": "Interview completed.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Appointing authority may extend period up to 3 years or end of project; salary/benefits per standard policy.",
+        "condition": "Contract period ongoing.",
+        "actor": "Appointing Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "If no perceivable improvement, terminate services with one month's notice or one month's salary in lieu.",
+        "condition": "Performance unsatisfactory.",
+        "actor": "Appointing Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 1. Direct Interview (a-e)"
+  },
+  {
+    "skill_name": "Conduct Walk-in Interview",
+    "description": "Walk-in interview process for advertised posts.",
+    "trigger": "Competent Authority directs walk-in interview for advertised posts.",
+    "prerequisites": [
+      "Advertisement published for walk-in."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Conduct walk-in interview where candidates directly enter recruitment against call for interview.",
+        "condition": "Walk-in announced.",
+        "actor": "Selection Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Selection Committee for non-statutory/budgeted posts decides nature/standard of interview under provisions of Rules.",
+        "condition": "Committee constituted.",
+        "actor": "Selection Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Call potential candidate for direct interview based on organizational need through advertisement.",
+        "condition": "Direct recruitment need.",
+        "actor": "Competent Authority/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Competent Authority forms Selection Committee to review and suggest with overall assessment.",
+        "condition": "Interview scheduled.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Subject to satisfactory performance, keep selected candidate on purely contract basis for specified period; appointing authority may extend up to 3 years or end of project.",
+        "condition": "Interview completed.",
+        "actor": "Appointing Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Salary/benefits per standard policy; if no improvement, terminate with one month's notice or salary in lieu.",
+        "condition": "Contract ongoing.",
+        "actor": "Appointing Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 2. Walk in Interview (a-f)"
+  },
+  {
+    "skill_name": "Issue Offer of Appointment",
+    "description": "Process for making, accepting, and managing job offers.",
+    "trigger": "Successful candidate identified per merit list approved by Competent Authority.",
+    "prerequisites": [
+      "Merit list approved by Competent Authority."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Make offer of appointment on standard format with defined terms and conditions.",
+        "condition": "Merit list approved.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Obtain written acceptance of appointment; for existing faculty, return within 15 days of notification (extendable by Competent Authority).",
+        "condition": "Offer issued.",
+        "actor": "Candidate",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If candidate fails to join within specified period (with extended joining period) or gives written refusal, cancel selection and offer job to next person on merit list.",
+        "condition": "Joining deadline passed or refusal received.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "If person joins and leaves, offer job to next person on merit list provided backup candidate available and post not re-advertised after selection.",
+        "condition": "Employee leaves after joining.",
+        "actor": "HR/Registrar Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.8(a)(c)(f)(g)"
+  },
+  {
+    "skill_name": "Verify Credentials and Certificates",
+    "description": "Pre-joining credential verification process.",
+    "trigger": "Successful candidate before joining.",
+    "prerequisites": [
+      "Offer accepted."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Require candidate to verify credentials from relevant educational institute in country or abroad or regulatory body like HEC through Degree Attestation System.",
+        "condition": "Before joining.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Candidate may use third-party attestation/verification service and submit to HR.",
+        "condition": "Alternative verification.",
+        "actor": "Candidate",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.9(a)"
+  },
+  {
+    "skill_name": "Process Employee Joining",
+    "description": "Formal joining procedures for new employees.",
+    "trigger": "Offer accepted and credentials verified.",
+    "prerequisites": [
+      "Offer accepted.",
+      "Credentials verified."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee joins duty in writing stating joining date (w.e.f. _____).",
+        "condition": "Joining date arrived.",
+        "actor": "New Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Submit No Dues/Clearance Form/Relieving Letter from previous organization.",
+        "condition": "Joining.",
+        "actor": "New Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Submit attested copies of all documents/testimonials mentioned in offer letter along with medical certificate.",
+        "condition": "Joining.",
+        "actor": "New Employee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3) Joining Date (a)(c)(d)"
+  },
+  {
+    "skill_name": "Obtain Medical Fitness Certificate",
+    "description": "Pre-employment medical examination process.",
+    "trigger": "Candidate before commencing employment.",
+    "prerequisites": [
+      "Joining formalities initiated."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR provides letter addressed to Senior Civil Surgeon requesting medical fitness of candidate.",
+        "condition": "Medical exam required.",
+        "actor": "HRM Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Candidate undergoes pre-employment physical examination.",
+        "condition": "Letter issued.",
+        "actor": "Candidate",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Medical board issues medical certificate to candidate.",
+        "condition": "Examination completed.",
+        "actor": "Medical Board",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (4) Medical Fitness Certificate (a)"
+  },
+  {
+    "skill_name": "Prepare Job Description",
+    "description": "Job description preparation, approval, and maintenance process.",
+    "trigger": "New position created or existing position needs JD update.",
+    "prerequisites": [
+      "Position approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR Department along with immediate supervisor prepares JD and submits to authority for approval.",
+        "condition": "JD needed.",
+        "actor": "HR Department/Supervisor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Once approved, share JD with employee and maintain in personnel file.",
+        "condition": "JD approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (10)(c)"
+  },
+  {
+    "skill_name": "Manage Flexible Office Timings",
+    "description": "Flexi-time approval, recording, and adherence process.",
+    "trigger": "Employee requests flexible working hours.",
+    "prerequisites": [
+      "Supervisor/Department Head and Registrar/HR approval."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Define flexi-time with approval of respective supervisor/Department Head and Registrar Office/HR Department.",
+        "condition": "Request made.",
+        "actor": "Employee/Supervisor/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Record agreed timing by Leave In-charge; place approval in Personnel File to avoid 'late' marking.",
+        "condition": "Flexi-time approved.",
+        "actor": "Leave In-charge",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Employee must adhere to selected flexi-time band; late timings marked according to this time slot; no deviation allowed.",
+        "condition": "Flexi-time active.",
+        "actor": "Employee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (14)(a-c)"
+  },
+  {
+    "skill_name": "Apply Late Arrival and Absence Rules",
+    "description": "Deduction rules for late arrival and unauthorized absence.",
+    "trigger": "Employee arrives late or is absent without notification.",
+    "prerequisites": [
+      "Selected work timings defined (normal or flexi-time)."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "If arrival later than 15-minute grace period but within 2 hours of start: deduct 1/4 day casual leave; if no casual leave, deduct from earned leave; if no earned leave, deduct 1/4 day salary.",
+        "condition": "Late arrival 15 min - 2 hours.",
+        "actor": "System/HR",
+        "system_or_tool": "Attendance system"
+      },
+      {
+        "step_number": 2,
+        "action": "If arrival late by 2-4 hours: deduct half day casual/earned leave or half day salary if no earned leave.",
+        "condition": "Late arrival 2-4 hours.",
+        "actor": "System/HR",
+        "system_or_tool": "Attendance system"
+      },
+      {
+        "step_number": 3,
+        "action": "If arrival later than 4 hours or no show without notifying supervisor: deduct one day casual leave, mark 'absent'; if no casual leave, adjust earned leave; if no annual leave, mark 'without pay'.",
+        "condition": "Late >4 hours or unauthorized absence.",
+        "actor": "System/HR",
+        "system_or_tool": "Attendance system"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (1) General rules (c)(d)"
+  },
+  {
+    "skill_name": "Process Resignation",
+    "description": "Resignation procedure for faculty and staff after probation completion.",
+    "trigger": "Employee intends to resign after completing probation.",
+    "prerequisites": [
+      "Probation period successfully completed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Submit written notice of intention to resign at least one month before intended leaving date or forfeit one month salary in lieu.",
+        "condition": "Resignation decision.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Inform department head formally in writing indicating last day of work and preferably reasons.",
+        "condition": "Notice submitted.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If no earned leave balance and unable to serve notice period, pay amount equivalent to salary for notice period not served.",
+        "condition": "Notice period not fully served.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Hand over proper charge of all documents, records, papers, money, and university articles to nominated person.",
+        "condition": "Last working day.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Submit proper handing over notes to next supervisor/HR Department.",
+        "condition": "Handover completed.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Registrar Office/HR issues Approval Order of resignation; employee obtains final clearance from all relevant departments per separation checklist.",
+        "condition": "Resignation approved.",
+        "actor": "Registrar Office/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Once No Dues signed, obtain Exit Interview Questionnaire from HR; submit both to HR.",
+        "condition": "Clearance done.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Registrar Office/HR issues Relieving Order with experience letter; forward to Finance (Payroll) for settlement of dues after No Dues and Exit Interview submitted.",
+        "condition": "All formalities completed.",
+        "actor": "Registrar Office/HR",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (1) Resignation (a)(c)(e-j)"
+  },
+  {
+    "skill_name": "Apply for Lien",
+    "description": "Process for regular confirmed employees to apply for lien on their post.",
+    "trigger": "Regular confirmed employee with 5 years satisfactory service seeks lien.",
+    "prerequisites": [
+      "5 years regular satisfactory service at Sukkur IBA."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Apply for lien initially for one year (extendable to maximum three years) on that post.",
+        "condition": "Eligibility met.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Obtain approval from Competent Authority to apply through proper channel for higher position/post in public sector.",
+        "condition": "Application prepared.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Failure to follow proper channel may result in lien not granted and disciplinary action.",
+        "condition": "Process violation.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (1) Acquisition of lien (a)(e)"
+  },
+  {
+    "skill_name": "Suspend Lien",
+    "description": "Competent authority suspends lien under specific conditions.",
+    "trigger": "Employee holding permanent post appointed to tenure post, permanent post outside cadre, or deputed abroad.",
+    "prerequisites": [
+      "Employee holds permanent post substantively."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Competent authority suspends lien when employee appointed substantively to tenure post or permanent post outside cadre, or provisionally against post where another employee holds lien.",
+        "condition": "Appointment conditions met.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Competent authority may also suspend lien if employee deputed out of Pakistan, goes on Foreign Service, or transferred substantively/officiating to another cadre/entity; employee at lien must join back with one month prior notice.",
+        "condition": "Deputation/transfer conditions met.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Competent Authority may direct employee to report back to parent organization with immediate notice; lien stands terminated as directed.",
+        "condition": "University interest requires.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3) Suspension of Lien (a-c)"
+  },
+  {
+    "skill_name": "Terminate Lien",
+    "description": "Lien termination upon expiry or confirmation in other post.",
+    "trigger": "Expiry of initial/extended lien period or employee confirmed in other organization.",
+    "prerequisites": [
+      "Lien period ending or confirmation elsewhere."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "On expiry, employee processes and seeks approval from Competent Authority for further extension up to maximum extended period.",
+        "condition": "Lien period ending.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Lien terminated after completion of initial/extended period; employee must report back; failure may initiate disciplinary action.",
+        "condition": "Period completed.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "When employee confirmed in other organization, they must exercise option to terminate lien on any other permanent post held substantively.",
+        "condition": "Confirmation in other org.",
+        "actor": "Employee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (5) Termination of Lien (a)(d)(e)"
+  },
+  {
+    "skill_name": "Follow General Lien Principles",
+    "description": "Reporting back requirements after lien completion.",
+    "trigger": "Lien period nearing completion.",
+    "prerequisites": [
+      "Employee on lien."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "On completion of lien, employee must report back before one month prior to completion.",
+        "condition": "Lien ending.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Failure to comply may initiate disciplinary processing resulting in termination of service with or without notice under disciplinary rules.",
+        "condition": "Non-compliance.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (6) General Principles (c)"
+  },
+  {
+    "skill_name": "Submit Medical Certificate for Sick Leave",
+    "description": "Requirement to submit medical certificate for sick leave exceeding two days.",
+    "trigger": "Employee avails more than two days sick leave.",
+    "prerequisites": [
+      "Sick leave taken for >2 days."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Submit medical certificate from PMDC-registered Medical Practitioner along with Leave Application on the 3rd day of absence.",
+        "condition": "3rd day of sick leave.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Failure to submit certificate converts leaves to Earned Leaves or leave without pay if earned leave balance exhausted.",
+        "condition": "Certificate not submitted.",
+        "actor": "System/HR",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (c) General/Other Rules (v)(vi)"
+  },
+  {
+    "skill_name": "Apply for Hostel Allotment",
+    "description": "Hostel allotment process for non-local employees.",
+    "trigger": "Employee not belonging to Sukkur or suburbs needs accommodation.",
+    "prerequisites": [
+      "Employee status confirmed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Submit application to Registrar Office for hostel allotment recommended by HoD/Sectional Head.",
+        "condition": "Need identified.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Duly recommended and approved applications forwarded to Provost Office for merit calculation and room allotment.",
+        "condition": "Application approved.",
+        "actor": "Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Provost Office prepares merit-wise list based on defined criteria.",
+        "condition": "Applications received.",
+        "actor": "Provost Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Tie-breaker: employee with native city farther from Sukkur gets preference.",
+        "condition": "Equal points.",
+        "actor": "Provost Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Further tie-breaker: employee who applied earlier gets preference.",
+        "condition": "Equal points and same city.",
+        "actor": "Provost Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Provost submits merit list to Vice Chancellor for final approval.",
+        "condition": "Merit list prepared.",
+        "actor": "Provost",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3) Procedure (a-e)(i)"
+  },
+  {
+    "skill_name": "Process Faculty Laptop Loan",
+    "description": "Laptop loan application, approval, disbursement, and verification for faculty.",
+    "trigger": "Faculty member applies for laptop loan.",
+    "prerequisites": [
+      "Faculty member status."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Faculty submits application to Vice Chancellor; processed by Registrar Office/HRM Section for approval.",
+        "condition": "Application submitted.",
+        "actor": "Faculty/Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Approved case submitted to Finance Department.",
+        "condition": "Approval obtained.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Finance transfers amount in faculty member's name.",
+        "condition": "Case received.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Purchase Department facilitates laptop purchase.",
+        "condition": "Funds transferred.",
+        "actor": "Purchase Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Faculty submits invoice copy to HR Department for authenticity verification.",
+        "condition": "Purchase completed.",
+        "actor": "Faculty",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3) General Rules (c-g)"
+  },
+  {
+    "skill_name": "Calculate Provident Fund Profit",
+    "description": "Annual profit calculation and crediting to subscriber accounts.",
+    "trigger": "Close of financial year.",
+    "prerequisites": [
+      "Financial year ended."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Foundation prepares balance sheet and revenue account showing amount available for division among subscribers from profits/mark-up on investments, donations, or monies in Fund Account(s).",
+        "condition": "Financial year closed.",
+        "actor": "Foundation",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Foundation determines percentage rate per annum for crediting to each subscriber's account based on average balance product of subscriber's contribution, University's contribution, less outstanding advance.",
+        "condition": "Balance sheet ready.",
+        "actor": "Foundation",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If subscriber ceases membership before income ascertained, Treasurer determines amount to credit as profit for that period; accepted for all purposes.",
+        "condition": "Subscriber leaves mid-year.",
+        "actor": "Treasurer",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (5) Profit on Provident Fund (a-c)"
+  },
+  {
+    "skill_name": "Pay Deceased Subscriber's Nominees/Heirs",
+    "description": "Process for paying provident fund balance to nominees or legal heirs upon subscriber death.",
+    "trigger": "Death of a subscriber.",
+    "prerequisites": [
+      "Subscriber death confirmed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Every subscriber must nominate person(s) on prescribed nomination form for payment of balance at credit upon death; revised nomination allowed once a year.",
+        "condition": "During employment.",
+        "actor": "Subscriber",
+        "system_or_tool": "Nomination form"
+      },
+      {
+        "step_number": 2,
+        "action": "On subscriber's death, pay amount at credit to nominated person(s) per nomination form.",
+        "condition": "Death occurred.",
+        "actor": "Foundation/Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If no nomination exists, pay to spouse(s), other legal heirs, successors upon presentation of succession certificate from court of law.",
+        "condition": "No nomination.",
+        "actor": "Foundation/Finance",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (8) Payment to Deceased Subscriber's Nominee(s) or Legal Heirs (a-c)"
+  },
+  {
+    "skill_name": "Process Provident Fund Advances",
+    "description": "Rules for drawing advances from provident fund balance and recovery.",
+    "trigger": "Subscriber requests advance for eligible reasons.",
+    "prerequisites": [
+      "Subscriber has balance in PF."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Allow advance up to 50% of personal contribution plus profit accrued for reasons (i), (ii), (iii); recoverable in up to 24 equal installments plus one additional profit installment.",
+        "condition": "Eligible reason (i-iii).",
+        "actor": "Foundation",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Allow advance up to 80% of balance (personal + employer contribution + profit) for reason (iv); recoverable in up to 36 equal installments plus two additional profit installments.",
+        "condition": "Eligible reason (iv).",
+        "actor": "Foundation",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "No advance admissible unless previous advance fully repaid with profit installments and six months lapsed after full settlement.",
+        "condition": "New advance requested.",
+        "actor": "Foundation",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Lesser installments may be fixed on subscriber's request or due to remaining service contract length.",
+        "condition": "Recovery planning.",
+        "actor": "Foundation",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "With prior approval of Treasurer/VC Finance, subscriber may repay outstanding advance plus profit in lump sum.",
+        "condition": "Early repayment desired.",
+        "actor": "Subscriber/Treasurer/VC Finance",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (9) Advances (b)(i-ii) and Provided that (1-3)"
+  },
+  {
+    "skill_name": "Arrange Travel for BPS-17 and Above",
+    "description": "Air travel and hotel arrangement process for officers BPS-17 and above.",
+    "trigger": "Official travel required for BPS-17+ officer.",
+    "prerequisites": [
+      "Travel approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Officer In-charge makes all air travel and hotel arrangements.",
+        "condition": "Travel approved.",
+        "actor": "Officer In-charge",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "If approved hotel/room not available, incumbent arranges accommodation and claims reimbursement per entitlement.",
+        "condition": "Approved hotel unavailable.",
+        "actor": "Incumbent",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3) General Rules for 17 and Above (d)"
+  },
+  {
+    "skill_name": "Request Cash Advance for TA/DA",
+    "description": "Cash advance request, approval, and settlement process for travel and other reasons.",
+    "trigger": "Employee requires cash advance for TA/DA or other official reason.",
+    "prerequisites": [
+      "Advance request form with supporting declaration."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Request amount on advance request form with supporting declaration; after Vice Chancellor approval, forward to Finance Department for processing.",
+        "condition": "Advance needed.",
+        "actor": "Employee/VC/Finance",
+        "system_or_tool": "Advance request form"
+      },
+      {
+        "step_number": 2,
+        "action": "If cash advance received, subtract expense reimbursement by advance amount; if advance exceeds expense, return remaining cash to Finance with expense report and approval.",
+        "condition": "Expense incurred.",
+        "actor": "Employee/Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Any advance outstanding >90 days deducted from employee's salary.",
+        "condition": "Advance outstanding >90 days.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (6) Cash Advances (c)(d)(f)"
+  },
+  {
+    "skill_name": "Use Rental Car for Official Travel",
+    "description": "Rental car arrangement, allowance, and pickup/drop process.",
+    "trigger": "Car required at destination for official travel.",
+    "prerequisites": [
+      "Travel approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Travel In-charge/Transport Officer makes advance arrangements for rental car.",
+        "condition": "Car needed.",
+        "actor": "Travel In-charge/Transport Officer",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "If university vehicle used, no travel allowance paid; otherwise reimburse per lesser of expense or per diem rate pre-approved by management.",
+        "condition": "Vehicle type determined.",
+        "actor": "Finance/Management",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Airport/train station/bus stand pickup and drop in Sukkur provided by university.",
+        "condition": "Travel involves Sukkur transit.",
+        "actor": "University Transport",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Seek consent of Support Head (Registrar) and approval of Competent Authority for all cases.",
+        "condition": "Arrangements made.",
+        "actor": "Employee/Transport",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (7) Use of Rental Car(s) (a)(c)(e)(f)"
+  },
+  {
+    "skill_name": "Authorize Overtime Work",
+    "description": "Overtime authorization, recording, and limits.",
+    "trigger": "Need for overtime work identified.",
+    "prerequisites": [
+      "Head of Section/Department Head authorization."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Relevant Head of Section/Department Head authorizes overtime work.",
+        "condition": "Overtime needed.",
+        "actor": "Head of Section/Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Describe nature, need, and number of overtime hours in detail on Overtime Request Form/Register.",
+        "condition": "Authorization given.",
+        "actor": "Head of Section/Department",
+        "system_or_tool": "Overtime Request Form/Register"
+      },
+      {
+        "step_number": 3,
+        "action": "Allow overtime up to 2 hours/day and 48 hours/month with prior Vice Chancellor approval.",
+        "condition": "Within limits.",
+        "actor": "Vice Chancellor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "For overtime exceeding limits, require Vice Chancellor approval in addition to Head of Department.",
+        "condition": "Exceeds limits.",
+        "actor": "Vice Chancellor/Head of Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3) Overtime work Allowance (b)(c)(e)"
+  },
+  {
+    "skill_name": "Grant Additional Allowances",
+    "description": "Process for granting coordinator, warden, HoD allowances for additional work hours.",
+    "trigger": "Full-time faculty/staff given charge requiring additional work hours.",
+    "prerequisites": [
+      "Additional charge assigned."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Recommend additional allowance (coordinator, warden, HoD) by Head of Department; approve by Competent Authority.",
+        "condition": "Additional charge assigned.",
+        "actor": "Head of Department/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Provide allowance for specified initial period; further extension subject to satisfactory performance, HoD recommendation, and Competent Authority approval of extended role.",
+        "condition": "Initial period ending.",
+        "actor": "Head of Department/Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (5) Allowance(s) (a)(c)"
+  },
+  {
+    "skill_name": "Conduct Training Needs Assessment (TNA/LNA)",
+    "description": "Process for conducting training needs analysis for employee groups.",
+    "trigger": "Upcoming training intervention or request from HoD/sectional head/individual employee.",
+    "prerequisites": [
+      "Training need identified or requested."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Learning and Development Division conducts TNA/LNA of different employee groups/departments/cadres from time to time.",
+        "condition": "Scheduled or requested.",
+        "actor": "L&D Division",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "TNA may be conducted in response to upcoming training/learning intervention or request from HoD/sectional head/individual employee.",
+        "condition": "Trigger event.",
+        "actor": "L&D Division",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 1.1 Training/Learning Needs Assessment (TNA/LNA) (l)(m)"
+  },
+  {
+    "skill_name": "Process Training Nominations",
+    "description": "Nomination process for planned learning programmes and employee-initiated opportunities.",
+    "trigger": "Planned learning programme announced or employee finds matching opportunity.",
+    "prerequisites": [
+      "Programme announced or opportunity identified."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "For planned programme, HRD obtains nominations from concerned HoD/sectional head for their department employees.",
+        "condition": "Planned programme.",
+        "actor": "HRD Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "If employee finds matching learning opportunity, employee applies for nomination to Competent Authority through HoD with full justification.",
+        "condition": "Employee-initiated.",
+        "actor": "Employee/HoD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "After Competent Authority approval in both cases, submit approval to Registrar Office.",
+        "condition": "Nominations approved.",
+        "actor": "HRD/Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 1.3 Training Nominations (o)(p)(q)"
+  },
+  {
+    "skill_name": "Manage Training Departure and Settlement",
+    "description": "Pre-departure NoC/TA-DA advance and post-return duty resumption and settlement.",
+    "trigger": "Employee nominated for external training programme.",
+    "prerequisites": [
+      "Nomination approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR facilitates departure and processes NoC/TA-DA advance on prescribed proforma.",
+        "condition": "Before departure.",
+        "actor": "HR Department",
+        "system_or_tool": "Proforma"
+      },
+      {
+        "step_number": 2,
+        "action": "Employee requests and obtains proper relieving order keeping HoD in loop before departure.",
+        "condition": "Before departure.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "After return, employee forwards duty resumption report to concerned department, then to Registrar Office.",
+        "condition": "After return.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Employee forwards case for settlement of TA/DA advance and payments within one week of resuming duties.",
+        "condition": "After return.",
+        "actor": "Employee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 1.4 NoC's/Payment / Settlement of TA/DA Advances (1.4.1-1.4.3)"
+  },
+  {
+    "skill_name": "Submit Training Report and Replica Training",
+    "description": "Mandatory training report submission and replica presentation after L&D programme.",
+    "trigger": "Employee returns from L&D programme.",
+    "prerequisites": [
+      "Training completed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee submits detailed training report mentioning learning areas/findings and delivers replica training/presentation to Management and other employees.",
+        "condition": "Mandatory requirement.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Within 3 days of return, employee intimates HR regarding convenient dates for report submission and replica training.",
+        "condition": "After return.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Registrar Office finalizes date/time through consultation with management and makes arrangements for replica training/presentation.",
+        "condition": "Dates received.",
+        "actor": "Registrar Office",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 1.5 Submission of Training Report / Replica Training/ Presentation (1.5.1-1.5.3)"
+  },
+  {
+    "skill_name": "Process Grievance via Grievance Committee",
+    "description": "Grievance Committee terms of reference and resolution process.",
+    "trigger": "Individual employee submits grievance regarding employment, working conditions, alleged injustice.",
+    "prerequisites": [
+      "Grievance petition submitted."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Grievance Committee considers grievance; has access to all relevant files (confidential or otherwise).",
+        "condition": "Petition received.",
+        "actor": "Grievance Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Committee studies petition, reviews documents, discusses with concerned parties, submits recommendations and report to Vice Chancellor within 3 months of petition date.",
+        "condition": "Investigation done.",
+        "actor": "Grievance Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "In case of difficulties, Committee discusses with Vice Chancellor before decision.",
+        "condition": "Difficulties encountered.",
+        "actor": "Grievance Committee/VC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Vice Chancellor guided by Committee advice unless recommendations violate basic rules/norms.",
+        "condition": "Recommendations received.",
+        "actor": "Vice Chancellor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Deadlock resolved by joint meeting of Vice Chancellor and Executive Committee of Faculty Association.",
+        "condition": "Deadlock.",
+        "actor": "VC/Faculty Association",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Final settlement made within reasonable period (normally not exceeding 1 month) after recommendations submitted to VC.",
+        "condition": "Recommendations submitted.",
+        "actor": "Vice Chancellor",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (c) Terms of Reference (i-vii)"
+  },
+  {
+    "skill_name": "File Formal Grievance",
+    "description": "Formal grievance procedure after informal approaches exhausted.",
+    "trigger": "Informal approaches exhausted and issue unresolved.",
+    "prerequisites": [
+      "Informal resolution attempted."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee lodges formal written grievance with Department Head up to Vice Chancellor.",
+        "condition": "Informal exhausted.",
+        "actor": "Employee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (3) General rules (d)"
+  },
+  {
+    "skill_name": "Manage Gratuity Nomination and Payment",
+    "description": "Gratuity nomination form collection, calculation, and payment at separation or death.",
+    "trigger": "Employee joining or separation/death.",
+    "prerequisites": [
+      "Employee eligible for gratuity."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "All employees at joining and current employees fill Gratuity Nomination Form to nominate beneficiaries in case of death.",
+        "condition": "At joining or policy implementation.",
+        "actor": "Employee",
+        "system_or_tool": "Gratuity Nomination Form"
+      },
+      {
+        "step_number": 2,
+        "action": "Registrar Office ensures duly signed forms placed in employee's personal file.",
+        "condition": "Form submitted.",
+        "actor": "Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If eligible employee fails to submit form, legal heirs must submit Succession Certificate from Competent Court of Law for gratuity release.",
+        "condition": "No nomination form.",
+        "actor": "Legal Heirs",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "At separation, Registrar Office and Director Finance calculate total service period in each grade (years, months, days) and communicate to Finance for gratuity calculation and payment with final settlement.",
+        "condition": "Separation.",
+        "actor": "Registrar Office/Director Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Finance pays gratuity with other dues after deducting amounts due by employee including tax on gratuity per prevailing government rate.",
+        "condition": "Calculation done.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "In case of death in service, pay gratuity to nominated beneficiaries per Nomination Form or upon Succession Certificate if no nomination.",
+        "condition": "Death in service.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 9. PROCEDURE & RESPONSIBILITIES (a-f)"
+  },
+  {
+    "skill_name": "Avail Health Insurance Service",
+    "description": "Process for planned hospitalization at panel hospitals and reimbursement for non-panel hospitals.",
+    "trigger": "Employee requires hospitalization.",
+    "prerequisites": [
+      "Employee covered under health insurance."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "For planned hospitalization at panel hospital: coordinate with HR for pre-authorization letter from Takaful company; avail treatment without billing.",
+        "condition": "Planned hospitalization.",
+        "actor": "Employee/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "For treatment at non-panel hospital: employee pays and gets amount reimbursed by submitting relevant medical documents.",
+        "condition": "Non-panel hospital.",
+        "actor": "Employee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (2). Health Insurance Service (c)(d)"
+  },
+  {
+    "skill_name": "Advertise Internal Job Posting",
+    "description": "Internal vacancy advertisement and employee encouragement for career growth.",
+    "trigger": "Vacancy arises or new position created.",
+    "prerequisites": [
+      "Vacancy approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Registrar Office ensures all vacancies advertised internally to make employees aware of opportunities.",
+        "condition": "Vacancy exists.",
+        "actor": "Registrar Office",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Line Supervisors encourage and guide staff in career advancement; ensure qualified internal applicants considered for vacancies.",
+        "condition": "Ongoing.",
+        "actor": "Line Supervisors",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Employees encouraged to review job vacancies circulated to departments, posted on Notice Boards and web portal regularly.",
+        "condition": "Ongoing.",
+        "actor": "Employees",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (a) Internal Job Posting and/or Advertisement (i-iii)"
+  },
+  {
+    "skill_name": "Constitute Promotion Committee for Transparency",
+    "description": "Promotion Committee constitution, appeals process for transparency.",
+    "trigger": "Promotion decisions required.",
+    "prerequisites": [
+      "Vice Chancellor constitutes committee."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Vice Chancellor constitutes Promotion Committee (PC) as subcommittee of Selection Board including VC, Registrar, two Selection Board members; may invite eminent alumni for managerial staff.",
+        "condition": "Promotion cycle.",
+        "actor": "Vice Chancellor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Vice Chancellor constitutes PC(s) to consider all promotion cases.",
+        "condition": "As needed.",
+        "actor": "Vice Chancellor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Appeals against PC decision made within one month to Selection Board; Board gives personal hearing, scrutinizes PC decision; Board decision final.",
+        "condition": "Appeal filed.",
+        "actor": "Appellant/Selection Board",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (c) Transparency (i-iii)"
+  },
+  {
+    "skill_name": "Process Position Upgradation Promotion",
+    "description": "Promotion procedure for upgradation of a position to higher pay scale.",
+    "trigger": "Department head requests upgradation of a position.",
+    "prerequisites": [
+      "Position exists, budget availability."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Department head formally requests Registrar Office/HR for upgradation with new detailed job description subject to budget post availability.",
+        "condition": "Need identified.",
+        "actor": "Department Head",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Registrar Office/HR coordinates independent job evaluation for increased responsibilities; Vice Chancellor decides on upgradation.",
+        "condition": "Request received.",
+        "actor": "Registrar/HR/VC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If position upgraded, Registrar Office/HR advertises position with detailed specifications (qualification, experience, competencies, pay scale).",
+        "condition": "Upgradation approved.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Applications scrutinized by Registrar Office/HR and discussed before Promotion Committee (PC) for review and recommendations.",
+        "condition": "Applications received.",
+        "actor": "Registrar/HR/PC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "PC recommendations forwarded to Selection Board for approval/interview.",
+        "condition": "PC review done.",
+        "actor": "PC/Selection Board",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (d) Promotion Procedure (i-v) - first occurrence"
+  },
+  {
+    "skill_name": "Process Cadre Promotion",
+    "description": "Regular promotion process for eligible employees in cadres.",
+    "trigger": "Promotion cycle (March/September) or vacancies declared.",
+    "prerequisites": [
+      "Eligible employees completing qualifying service."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Registrar Office/HR declares number of vacancies in each cadre to be filled by promotion.",
+        "condition": "Promotion cycle.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "HR sends note to department heads identifying employees completing qualifying length of service for next BPS with no disciplinary action.",
+        "condition": "Eligibility check.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Based on department head recommendations, Registrar/HR forwards cases for PC review and recommendation.",
+        "condition": "Recommendations received.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "PC meeting held per specified date; reviews personal record, seniority list, Performance Evaluation Reports; finalizes recommendations.",
+        "condition": "Meeting scheduled.",
+        "actor": "Promotion Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "PC meetings held twice a year in March and September.",
+        "condition": "Scheduled.",
+        "actor": "Promotion Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "PC recommended cases placed before Selection Board.",
+        "condition": "PC done.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Senate finally approves appointments recommended by Selection Board.",
+        "condition": "Selection Board done.",
+        "actor": "Senate",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Registrar Office/HR notifies promotions.",
+        "condition": "Senate approval.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "PC considers eligible employees in order of performance cum seniority: (1) Recommend promotion, (2) Recommend supersession for unfitness, (3) Defer for good reasons.",
+        "condition": "PC deliberation.",
+        "actor": "Promotion Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 10,
+        "action": "Deferred cases considered when deferment reasons cease; superseded employees not considered unless they earn PER for one full year.",
+        "condition": "Deferment/supersession.",
+        "actor": "Promotion Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 11,
+        "action": "Employee promoted to post within own cadre.",
+        "condition": "Promotion approved.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (d) Promotion Procedure (i-x) - second occurrence"
+  },
+  {
+    "skill_name": "Convert Study Leave Without Pay to With Pay",
+    "description": "Conversion of study leave without pay to with pay after completing required service period.",
+    "trigger": "Employee on study leave without pay completes required service period.",
+    "prerequisites": [
+      "Employee on study leave without pay due to short service."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee may opt to convert remaining study leave into study leave with pay once required service period completed.",
+        "condition": "Service period completed.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Execute surety bond for period of leave with pay (e.g., 1 year leave with pay requires 1 year 3 months bond).",
+        "condition": "Conversion opted.",
+        "actor": "Employee",
+        "system_or_tool": "Surety bond"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 4. OTHER RULES (ix)"
+  },
+  {
+    "skill_name": "Apply for Employee Loan",
+    "description": "Employee loan application, approval, disbursement, and recovery process.",
+    "trigger": "Employee needs loan.",
+    "prerequisites": [
+      "Employee eligible."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee initiates application addressed to Vice Chancellor.",
+        "condition": "Loan need.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Get application endorsed/recommended by immediate supervisor/HoD.",
+        "condition": "Application drafted.",
+        "actor": "Supervisor/HoD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Submit application to HRM Section/Registrar Office for further approval processing.",
+        "condition": "Endorsed.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "If approved, case submitted to Finance/Accounts Department to disburse approved loan amount.",
+        "condition": "Approved.",
+        "actor": "Registrar/HR/Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Loan recoverable in 24 equal installments.",
+        "condition": "Disbursed.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (5) Procedure (a-e)"
+  },
+  {
+    "skill_name": "Process Employee Admission to SIBAU Programs",
+    "description": "Internal admission with 100% waiver for employees as full-time students.",
+    "trigger": "Employee obtains admission in SIBAU programme as full-time student.",
+    "prerequisites": [
+      "Admission secured."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Route application via concerned HoD/Principal who recommends based on suitability for programme, need of SIBAU, and availability of alternate in department/college.",
+        "condition": "Admission obtained.",
+        "actor": "Employee/HoD/Principal",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 9. Other rules (xvi)"
+  },
+  {
+    "skill_name": "Run Professional Internship Program",
+    "description": "Annual professional internship recruitment, selection, placement, and separation.",
+    "trigger": "Annual internship program announcement.",
+    "prerequisites": [
+      "Budget and seats available."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Announce program in leading newspapers; seek applications for open competition; publicize for fair access.",
+        "condition": "Annual cycle.",
+        "actor": "HRM Section",
+        "system_or_tool": "Newspaper/Online"
+      },
+      {
+        "step_number": 2,
+        "action": "Receive online/manual applications at HRM Section; review and shortlist.",
+        "condition": "Applications open.",
+        "actor": "HRM Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Process all applications for shortlisting; submit to Competent Authority for final review.",
+        "condition": "Applications received.",
+        "actor": "HRM Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Evaluate applicants on qualification, field of study, seat availability, university need.",
+        "condition": "Shortlisting.",
+        "actor": "HRM Section/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Screen applicants; notify selected for Test/Interview.",
+        "condition": "Shortlisted.",
+        "actor": "HRM Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Conduct written test to screen potential candidates for interview.",
+        "condition": "Test scheduled.",
+        "actor": "HRM Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Conduct interviews for shortlisted students as directed by Competent Authority.",
+        "condition": "Test passed.",
+        "actor": "HRM Section/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Upon Committee recommendation, submit final selection to Competent Authority for approval.",
+        "condition": "Interviews done.",
+        "actor": "Committee/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "Inform candidates by HRM Section; issue internship letter.",
+        "condition": "Approval received.",
+        "actor": "HRM Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 10,
+        "action": "Determine placement based on education/specialization; Department Head provides induction (dept info, project/tasks, timescales, health/safety, confidentiality, IT access).",
+        "condition": "Placement decided.",
+        "actor": "Department Head/Supervisor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 11,
+        "action": "Applicants completing induction sign Professional Internship Program MoU with Registrar/authorized official.",
+        "condition": "Induction done.",
+        "actor": "Intern/Registrar",
+        "system_or_tool": "MoU"
+      },
+      {
+        "step_number": 12,
+        "action": "At end of separation or completion, process No Dues/Clearance from all concerned units.",
+        "condition": "Program ending.",
+        "actor": "HRM Section/Departments",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 4. RECRUITEMENT & SELECTION PROCESS (4.1, 4.3, 4.4, 4.5) and 6. SEPARATION (6.2)"
+  },
+  {
+    "skill_name": "Run Summer Internship Program",
+    "description": "Summer internship induction, selection, placement, and completion.",
+    "trigger": "Summer internship cycle.",
+    "prerequisites": [
+      "Programme announced or direct applications accepted."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Publicize opportunities for fair access (Summer Internship) or accept direct applications through proper channel (Direct Application) subject to eligibility.",
+        "condition": "Cycle open.",
+        "actor": "Career Development Centre",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Submit applications to Career Development Centre; review and shortlist.",
+        "condition": "Applications received.",
+        "actor": "Career Development Centre",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Evaluate on availability to work, field of study, seat availability, university need.",
+        "condition": "Shortlisting.",
+        "actor": "Career Development Centre",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "If high applications, conduct Internship Interview of shortlisted students by HR and Career Development Centre.",
+        "condition": "High volume.",
+        "actor": "HR/Career Development Centre",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Upon HR and Career Development Centre recommendation, submit final selection to Competent Authority for approval.",
+        "condition": "Assessment done.",
+        "actor": "HR/Career Development Centre/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Inform student by Career Development Centre; notify placement via Internship Letter.",
+        "condition": "Approval received.",
+        "actor": "Career Development Centre",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Student provides required documents; completes Student's Internship Contract.",
+        "condition": "Placement accepted.",
+        "actor": "Student",
+        "system_or_tool": "Contract"
+      },
+      {
+        "step_number": 8,
+        "action": "Department Head provides induction (dept info, project/tasks, timelines, health/safety, confidentiality, IT access).",
+        "condition": "Intern joins.",
+        "actor": "Department Head/Supervisor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "Applicants completing induction receive Summer Internship Program Certificate.",
+        "condition": "Induction done.",
+        "actor": "Career Development Centre",
+        "system_or_tool": "Certificate"
+      },
+      {
+        "step_number": 10,
+        "action": "At completion, process No Dues/Clearance from department, Career Development Centre, Finance, Registrar Office.",
+        "condition": "Program ending.",
+        "actor": "All concerned units",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 4. INDUCTION (4.1-4.8) and 6. GENERAL TERMS AND CONDITIONS (6.7)"
+  },
+  {
+    "skill_name": "Execute Intradepartmental Rotations",
+    "description": "Annual/biannual staff rotation within departments for skill transfer.",
+    "trigger": "January each year for rotation planning.",
+    "prerequisites": [
+      "Staff in BPS 17 and below."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "All HoDs/sectional heads submit annual/biannual rotation plan for staff in BPS 17 and below to HRM in January; rotate employees accordingly under intimation to HRD.",
+        "condition": "January planning.",
+        "actor": "HoDs/Sectional Heads/HRM",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "HoDs ensure/facilitate skill transfer through job rotations, attachments, job enrichment, enlargement; report plans/actions to HRD for learning record.",
+        "condition": "Rotation execution.",
+        "actor": "HoDs/HRD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Jointly ensure no staff member in BPS-16 and below performs same tasks repeatedly on same job for continuous period >3 years preferably.",
+        "condition": "Monitoring.",
+        "actor": "Department/HRD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Rotate officers in BPS-17 and above within departments no later than 3 years if task variety exists and more than one officer in same BPS works in department.",
+        "condition": "Eligibility met.",
+        "actor": "Department/HRD",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Intradepartmental Rotations (1-5)"
+  },
+  {
+    "skill_name": "Execute Interdepartmental Rotations",
+    "description": "Interdepartmental transfer/posting for development of general administrative officers.",
+    "trigger": "Competent authority initiates or annual EoI in December.",
+    "prerequisites": [
+      "Officers with minimum 50% job not involving specific profession."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Competent authority may make interdepartmental rotations/transfers for development of officers performing general admin functions.",
+        "condition": "Development need.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "HRD calls Expression of Interest (EoI) from employees for transfer/posting to other departments in December each year.",
+        "condition": "Annual cycle.",
+        "actor": "HRD Section",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Employees can propose mutual transfers with colleagues in other departments.",
+        "condition": "EoI open.",
+        "actor": "Employees",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "HoDs/Sectional heads may propose transfers/rotation of their employees out of department.",
+        "condition": "Departmental need.",
+        "actor": "HoDs/Sectional Heads",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "HRD in consultation with HoDs/sectional heads and competent authority issues orders of interdepartmental transfer/posting.",
+        "condition": "Proposals received.",
+        "actor": "HRD/HoDs/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Mandatory (except special circumstances) to rotate each official below BPS-17 out of department at least once in 5 years and thrice in career; posting not less than 6 months.",
+        "condition": "Policy enforcement.",
+        "actor": "HRD/Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Interdepartmental Rotations (1-6)"
+  },
+  {
+    "skill_name": "Constitute Departmental Promotion Committee (DPC)",
+    "description": "DPC constitution for non-teaching staff promotion/upgradation transparency.",
+    "trigger": "Promotion/upgradation decisions for non-teaching staff BPS-01 and above.",
+    "prerequisites": [
+      "Vice Chancellor constitutes DPC."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Vice Chancellor constitutes DPC as sub-committee of Selection Committee per Table#01 including VC, Registrar, others per table.",
+        "condition": "Promotion cycle.",
+        "actor": "Vice Chancellor",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "DPC considers promotions of non-teaching staff BPS-01 and above; department head of employee may be invited for input but cannot vote.",
+        "condition": "Cases received.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Employee has right to appeal DPC decision to Competent Authority within one month; Competent Authority may provide personal hearing and scrutinize DPC decisions.",
+        "condition": "Appeal filed.",
+        "actor": "Employee/Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 6.0 Departmental Promotion Committee (DPC) (a-c)"
+  },
+  {
+    "skill_name": "Process DPC Upgradation",
+    "description": "Temporary upgradation procedure via DPC for non-teaching staff.",
+    "trigger": "Budget provision for post upgradation approved.",
+    "prerequisites": [
+      "Post upgraded in budget after Finance Planning Committee and Competent Authority approval."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR sends note to department heads identifying employees completing qualifying basic eligibility for next BPS.",
+        "condition": "Budget approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "HR reviews and proposes posts for temporary upgradation in annual budget; after budget approval, forwards cases for DPC review after initial Competent Authority approval.",
+        "condition": "Budget process.",
+        "actor": "HR Department/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "DPC meeting held per specified date; reviews personal record, Performance Evaluation Reports; finalizes recommendations.",
+        "condition": "Cases forwarded.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "On DPC recommendation, Registrar Office/HR notifies promotions.",
+        "condition": "DPC done.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "DPC meetings held twice a year in March and September or as deemed fit by Competent Authority.",
+        "condition": "Scheduled.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Upgradation deferred/superseded for: incomplete record, want to watch performance, pendency of criminal case involving moral turpitude, disciplinary/departmental proceedings pending.",
+        "condition": "Deferment/supersession reasons.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "PC considers eligible employees for upgradation on performance cum fitness: (i) Recommend upgradation to next higher grade on existing designation, (ii) Recommend supersession for unfitness, (iii) Recommend deferment for low performance/other reasons.",
+        "condition": "Deliberation.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Deferred cases considered when deferment reasons cease; case re-submitted and reviewed in next DPC meeting; effective date of entitlement w.e.f. date of DPC approval.",
+        "condition": "Deferment resolved.",
+        "actor": "DPC",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 8.3 Procedure (a-c)"
+  },
+  {
+    "skill_name": "Process DPC Promotion",
+    "description": "Promotion procedure via DPC for non-teaching staff to next higher post.",
+    "trigger": "Budget provision for promotion posts approved.",
+    "prerequisites": [
+      "Budget approved for promotion posts."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR reviews to identify employees completing qualifying basic eligibility for next higher position; proposes posts for promotion in annual budget; based on budget, forwards cases for DPC review and recommendation.",
+        "condition": "Budget approved.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "DPC meeting held per specified date; reviews personal record, Performance Evaluation Reports; finalizes recommendations.",
+        "condition": "Cases forwarded.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "On DPC recommendation, Registrar Office/HR notifies promotions.",
+        "condition": "DPC done.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "DPC meetings twice a year in March and September or as deemed fit.",
+        "condition": "Scheduled.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Promotion deferred/superseded for: incomplete record/watch performance, criminal case moral turpitude, disciplinary proceedings pending.",
+        "condition": "Deferment/supersession.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "PC considers eligible employees for promotion on performance cum fitness: (iv) Recommend promotion to next higher post with next higher grade within own cadre, (v) Recommend supersession for unfitness, (vi) Recommend deferment for low performance/other reasons.",
+        "condition": "Deliberation.",
+        "actor": "DPC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Deferred cases considered when reasons cease; considered in next DPC meeting; effective date w.e.f. DPC approval date.",
+        "condition": "Deferment resolved.",
+        "actor": "DPC",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 9.3 Procedure (a-c)"
+  },
+  {
+    "skill_name": "Process Internal Job Posting for BPS-16 to BPS-17",
+    "description": "Internal hiring process for BPS-17 positions from BPS-16 employees.",
+    "trigger": "Annual budget review creates internal job provisions.",
+    "prerequisites": [
+      "Budget provision approved by Competent Authority."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR reviews internal job creation through annual budget; reviewed and initially approved by Competent Authority for budget provision.",
+        "condition": "Budget cycle.",
+        "actor": "HR Department/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Registrar/HR assesses pool of internal employees in BPS-16; submits report to VC to decide if internal job posting announced for open competition.",
+        "condition": "Pool assessed.",
+        "actor": "Registrar/HR/VC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "HR annually announces internal job postings per budget provision; advertises BPS-17 position with detailed specifications (qualification, experience, competencies, pay scale).",
+        "condition": "VC decision.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Only BPS-16 employees invited to apply and compete; applications reviewed and screened by HR; only eligible applicants meeting criteria called for written test.",
+        "condition": "Applications received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 10.2. Internal Job Posting (Advertisement) (a-c)"
+  },
+  {
+    "skill_name": "Screen Internal Candidates for BPS-17",
+    "description": "Applicant screening for internal BPS-17 positions.",
+    "trigger": "Applications received for internal BPS-17 posting.",
+    "prerequisites": [
+      "Internal job posting advertised."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "HR initially reviews all applicants with standard set criteria to establish list of finalists; processes online shortlisting.",
+        "condition": "Applications received.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Only candidates meeting advertised criteria shortlisted; communicated via SMS/Call or Test call letter for MCQs based test.",
+        "condition": "Shortlisting done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 10.3. Applicant Screening (a-b)"
+  },
+  {
+    "skill_name": "Conduct Written Test for Internal Candidates",
+    "description": "Two-stage written test (MCQs then subjective) for internal BPS-17 candidates.",
+    "trigger": "Shortlisted internal candidates for BPS-17.",
+    "prerequisites": [
+      "Candidates shortlisted after screening."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Conduct first test: 100 MCQs (60 Subjective, 40 General) by HR Department.",
+        "condition": "Test scheduled.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Call all internal shortlisted applicants for first MCQs test.",
+        "condition": "Test date.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Administer test per table#03; only candidates qualifying with minimum 50% score invited for subjective written test.",
+        "condition": "MCQs test done.",
+        "actor": "HR Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Conduct second subjective written test per table#04 with support of technical expert from field.",
+        "condition": "MCQs passed.",
+        "actor": "HR Department/Technical Expert",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Submit subjective test result to Competent Authority for review and approval; standard passing criteria minimum 50%.",
+        "condition": "Subjective test done.",
+        "actor": "HR Department/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Announce official result after Competent Authority approval; submit shortlisted cases to Promotion Committee for interview and review for Selection Board and Syndicate recommendation.",
+        "condition": "Result approved.",
+        "actor": "HR Department/Promotion Committee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 10.4. Written Test for shortlisted internal candidate (i-iii)"
+  },
+  {
+    "skill_name": "Conduct Promotion Interview for BPS-16 to BPS-17",
+    "description": "Promotion Committee interview and recommendation for BPS-16 to BPS-17 promotion.",
+    "trigger": "Candidates pass written tests for BPS-17 promotion.",
+    "prerequisites": [
+      "Written test results approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Call Promotion Committee meeting for BPS-16 and above per specified date; forward final shortlisted applicants' cases with Competent Authority approval for review and recommendation.",
+        "condition": "Cases ready.",
+        "actor": "Promotion Committee/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Committee reviews personal record, Performance Evaluation Reports; discusses promotion cases.",
+        "condition": "Meeting held.",
+        "actor": "Promotion Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "On PC recommendation and final Selection Board recommendation, Registrar Office/HR notifies promotions.",
+        "condition": "Recommendations finalized.",
+        "actor": "Registrar/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "PC considers eligible employees on performance cum fitness: (i) May recommend promotion, (ii) May not recommend, (iii) May recommend deferment for low performance/other reasons; deferred cases considered when reasons cease.",
+        "condition": "Deliberation.",
+        "actor": "Promotion Committee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Promotion may be deferred/superseded for: applicant unfit for next grade/post, watch performance/record incomplete, criminal case moral turpitude, disciplinary proceedings pending.",
+        "condition": "Deferment/supersession.",
+        "actor": "Promotion Committee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 10.5 Promotion Interview (a-b)(e)"
+  },
+  {
+    "skill_name": "Request Official Document Issuance",
+    "description": "Employee request for document issuance through department.",
+    "trigger": "Employee needs official document (certificate, letter, etc.).",
+    "prerequisites": [
+      "Employee identifies needed document."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee submits request to concerned department through HoD during working hours (9 AM-5 PM) at least 48 hours in advance.",
+        "condition": "Request initiated.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Concerned section works on priority basis and sends required document to employee by email and printed form if required.",
+        "condition": "Request received.",
+        "actor": "Concerned Section",
+        "system_or_tool": "Email/Print"
+      },
+      {
+        "step_number": 3,
+        "action": "Copy of issued certificate/letter/document forwarded to HR section for recording in personnel file.",
+        "condition": "Document issued.",
+        "actor": "Concerned Section",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 2.1 Request by employee (a), 2.2 Response by Concerned Office/Section (a)(c)"
+  },
+  {
+    "skill_name": "Process NOC for Job/Employment",
+    "description": "No Objection Certificate process for employees applying to other organizations.",
+    "trigger": "Employee applies for job in public/private sector.",
+    "prerequisites": [
+      "Job application with employer formalities ready."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "NOCs considered through proper channel.",
+        "condition": "Application ready.",
+        "actor": "Employee/HoD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Attach job application with employer documents/formalities duly recommended by HoD.",
+        "condition": "Application prepared.",
+        "actor": "Employee/HoD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Evaluate job application; process NOC through proper channel for Competent Authority approval.",
+        "condition": "Application submitted.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Issue NOC within 3 days after submission (case to case basis).",
+        "condition": "Approval obtained.",
+        "actor": "Competent Authority/HR",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "University forwards application/NOC to concerned department after completing formalities.",
+        "condition": "NOC issued.",
+        "actor": "University",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 2.3 NOCs for Job/Employment (a-d)(f)"
+  },
+  {
+    "skill_name": "Submit Group Life Insurance Nominations",
+    "description": "Nomination submission and change process for group life insurance.",
+    "trigger": "Group life insurance becomes active in system.",
+    "prerequisites": [
+      "Insurance active."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Submit nominations to HRM/HRD Section, Registrar Office when group life insurance active.",
+        "condition": "Insurance active.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Right to change nominee(s) reserved with individual member only.",
+        "condition": "Change needed.",
+        "actor": "Employee",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If nominee is minor (<18 years), designate guardian per Rule 66 of Insurance, 1958.",
+        "condition": "Minor nominee.",
+        "actor": "Employee",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Nominations (e)(g)(h)"
+  },
+  {
+    "skill_name": "Process Professor Promotion to BPS-22",
+    "description": "Special Selection Board process for promoting University Professors from BPS-21 to BPS-22.",
+    "trigger": "Eligible University Professors in BPS-21 for BPS-22 award.",
+    "prerequisites": [
+      "Professors in BPS-21 with required service."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Invite each eligible Professor to submit papers for consideration by Special Selection Board (permanent Selection Board members, HEC Chairman representative, Chancellor representative).",
+        "condition": "Eligibility confirmed.",
+        "actor": "University",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Vice-Chancellor prepares cases with record on approved proforma including: (a) ACRs for last 5 years in BPS-21, (b) Resume of achievements in research, teaching, educational administration.",
+        "condition": "Papers submitted.",
+        "actor": "Vice-Chancellor",
+        "system_or_tool": "Proforma"
+      },
+      {
+        "step_number": 3,
+        "action": "University calculates total score per Clause-4 Grading Procedure parameters; those scoring minimum 60 presented before Special Selection Board.",
+        "condition": "Cases prepared.",
+        "actor": "University",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Call Special Selection Board meeting to consider BPS-22 cases; recommendations placed before Syndicate.",
+        "condition": "Scoring done.",
+        "actor": "Special Selection Board",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Syndicate recommendations sent to Chancellor for approval.",
+        "condition": "Board done.",
+        "actor": "Syndicate/Chancellor",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 3. Procedure of Promotion (3.2-3.5)"
+  },
+  {
+    "skill_name": "Acquire and Settle Office Advances",
+    "description": "Process for acquiring advances for office activities and settlement.",
+    "trigger": "Office activity requires advance funding.",
+    "prerequisites": [
+      "Activity approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Fill prescribed proforma for acquisition of advances.",
+        "condition": "Advance needed.",
+        "actor": "Requester",
+        "system_or_tool": "Proforma"
+      },
+      {
+        "step_number": 2,
+        "action": "Advance taken as per requirement, recommended by HoD, approved by Competent Authority.",
+        "condition": "Proforma filled.",
+        "actor": "HoD/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Maximum advance amount not to exceed Rs. 100,000 per activity (special cases considered if fully justified).",
+        "condition": "Amount determination.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Submit Advance Requisition (AR) with complete rationale to Finance Department with prior Competent Authority approval.",
+        "condition": "AR prepared.",
+        "actor": "Requester/Finance",
+        "system_or_tool": "AR Form"
+      },
+      {
+        "step_number": 5,
+        "action": "Settle advance within two weeks after activity completion on Settlement of Advance (SoA) format.",
+        "condition": "Activity completed.",
+        "actor": "Requester/Finance",
+        "system_or_tool": "SoA Format"
+      },
+      {
+        "step_number": 6,
+        "action": "Next advance not issued until previous advance settled.",
+        "condition": "New advance requested.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Mandatory to settle advance at end of Financial Year (30th June); otherwise salary withheld.",
+        "condition": "FY end.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Amount issued up to one week after Competent Authority approval; consider time factor for payment handling (urgent payments only on Competent Authority instructions).",
+        "condition": "Approval obtained.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (1) Procedure (a-h) - Office Advances"
+  },
+  {
+    "skill_name": "Process Expense Reimbursement",
+    "description": "Reimbursement of expenses for official activities.",
+    "trigger": "Employee incurs expenses for official activity.",
+    "prerequisites": [
+      "Activity completed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee fills Request for Reimbursement (RR) Form.",
+        "condition": "Expenses incurred.",
+        "actor": "Employee",
+        "system_or_tool": "RR Form"
+      },
+      {
+        "step_number": 2,
+        "action": "Concerned HoD recommends case by countersigning RR Form.",
+        "condition": "Form filled.",
+        "actor": "HoD",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Expenses exceeding issued advance reimbursed only with Competent Authority approval and full justification.",
+        "condition": "Excess expenses.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Reimbursements claimed within one week after activity completion; no case entertained after one month lapse.",
+        "condition": "Claim period.",
+        "actor": "Employee/Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Amount reimbursed after one week of Audit check and Competent Authority approval.",
+        "condition": "Audit done.",
+        "actor": "Finance Department",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (1) Procedure (a-e) - Reimbursement"
+  },
+  {
+    "skill_name": "Process Purchase Requisitions",
+    "description": "Procurement process for purchase requisitions above Rs. 25,000.",
+    "trigger": "Approved purchase requisition value > Rs. 25,000.",
+    "prerequisites": [
+      "Requisition approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Forward all approved purchase requisitions > Rs. 25,000 for Consumables, Equipment, Vehicles, Works (Civil, Electrical, Mechanical) and other development/non-development works/goods to Procurement Department.",
+        "condition": "Requisition approved.",
+        "actor": "Concerned Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Procurement Department processes requisitions per PPRA and Sukkur IBA University rules/SOPs.",
+        "condition": "Requisition received.",
+        "actor": "Procurement Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Complete all requisitions with detailed specifications.",
+        "condition": "Processing.",
+        "actor": "Procurement Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Forward vendors' technical queries to concerned person for clarification.",
+        "condition": "Queries received.",
+        "actor": "Procurement Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Process and follow up Procure-to-Pay (P2P): calling quotations/Notice Inviting Tenders, issuing Tender Documents, replying to vendor queries, Tender Openings, Financial Evaluation, Comparative Statement preparation, sign-off by purchase committee members and competent authority, placement of order, follow up delivery and payment.",
+        "condition": "Full cycle.",
+        "actor": "Procurement Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Technical evaluation for technical products done by concerned department experts.",
+        "condition": "Technical products.",
+        "actor": "Department Experts",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Any 4-5 purchasing committee members' signed comparative statement and competent authority approval suffices for order placement.",
+        "condition": "Evaluation done.",
+        "actor": "Purchase Committee/Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (1) Purchase Requisitions (a-g)"
+  },
+  {
+    "skill_name": "Process Quotations and Comparative Statements",
+    "description": "Quotation collection and comparative statement approval.",
+    "trigger": "Approved estimates/requisitioned items need quotations.",
+    "prerequisites": [
+      "Estimates/requisitions approved."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Obtain quotations only for approved estimates/requisitioned items.",
+        "condition": "Approved items.",
+        "actor": "Procurement Department",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Comparative statement must contain signatures of all committee members.",
+        "condition": "Statement prepared.",
+        "actor": "Committee Members",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Complete case with comparative statements approved by competent authority.",
+        "condition": "Statement ready.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (2) Quotations and Comparative Statements (a)(h)(i)"
+  },
+  {
+    "skill_name": "Approve Payment",
+    "description": "Payment approval via note sheet.",
+    "trigger": "Item delivered or invoice received.",
+    "prerequisites": [
+      "Delivery/invoice received."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Put up note sheet for payment to competent authority through concerned HoD after delivery of item/receipt of invoice.",
+        "condition": "Delivery/invoice.",
+        "actor": "Concerned Department/Finance",
+        "system_or_tool": "Note sheet"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (6) Approval for Payment (a)"
+  },
+  {
+    "skill_name": "Process Civil Works Payment",
+    "description": "Civil works payment verification and approval process.",
+    "trigger": "Civil works payment due.",
+    "prerequisites": [
+      "Contract/work order active."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Send copies of Tenders/Approved Comparative Statements/BOQs/Approved PC1/Revised Estimates/Work Orders/Supply Orders/Contracts/Contract Extensions to Finance & Audit Departments for information.",
+        "condition": "Documents available.",
+        "actor": "Project/Engineering",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Before approval, MBs checked by Project Accountant.",
+        "condition": "MBs ready.",
+        "actor": "Project Accountant",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "MBs approved by Competent Authority verified by concerned departmental head.",
+        "condition": "MBs checked.",
+        "actor": "Competent Authority/Dept Head",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "RAs accompanied with approved MBs.",
+        "condition": "RA submission.",
+        "actor": "Contractor/Project",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Work Done Certificate dates must come after RAs and approved MB dates.",
+        "condition": "Certification.",
+        "actor": "Project/Engineering",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Expired Contracts or Contract Extensions not entertained for payment; contracts/extensions must be updated and signed by Competent Authority.",
+        "condition": "Contract status.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (7) Civil works Payment (a)(e-i)"
+  },
+  {
+    "skill_name": "Process General Payment",
+    "description": "General payment procedure for purchasing items/services.",
+    "trigger": "Need to purchase item/service.",
+    "prerequisites": [
+      "Requisition form filled."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Employee fills requisition form and gets it approved by competent authority through concerned HoD.",
+        "condition": "Purchase need.",
+        "actor": "Employee/HoD/Competent Authority",
+        "system_or_tool": "Requisition form"
+      },
+      {
+        "step_number": 2,
+        "action": "Competent authority approves the estimates.",
+        "condition": "Requisition approved.",
+        "actor": "Competent Authority",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (8) Procedure for Payment (a)(e)"
+  },
+  {
+    "skill_name": "Process POL Payment",
+    "description": "Fuel payment with supporting slips and log books.",
+    "trigger": "POL bills received.",
+    "prerequisites": [
+      "Fuel consumed for official vehicles."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "POL bills must accompany fuel slips and fuel consumption report on prescribed formats.",
+        "condition": "Bills received.",
+        "actor": "Transport/Concerned Dept",
+        "system_or_tool": "Prescribed formats"
+      },
+      {
+        "step_number": 2,
+        "action": "Vehicle Log Books maintained properly; copy attached with fuel consumption report.",
+        "condition": "Log books updated.",
+        "actor": "Transport/Drivers",
+        "system_or_tool": "Log Book"
+      },
+      {
+        "step_number": 3,
+        "action": "POL payment note sheets put up for approval through concerned HoDs only after receipt of POL bills.",
+        "condition": "Bills received.",
+        "actor": "Transport/Finance",
+        "system_or_tool": "Note sheet"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (9) POL Payment (c-e)"
+  },
+  {
+    "skill_name": "Process Petty Cash Payments",
+    "description": "Petty cash payment and replenishment process.",
+    "trigger": "Payment up to Rs. 5,000 required.",
+    "prerequisites": [
+      "Payment need within limit."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Make full efforts to pay through Cross Cheque rather than Petty Cash.",
+        "condition": "Payment needed.",
+        "actor": "Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Payments up to Rs. 5,000 made through Petty Cash.",
+        "condition": "Within limit.",
+        "actor": "Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "All payments against proper Cash memos with addresses and phone numbers.",
+        "condition": "Payment made.",
+        "actor": "Finance",
+        "system_or_tool": "Cash memo"
+      },
+      {
+        "step_number": 4,
+        "action": "'Kacha Bills' up to Rs. 500 considered for payment only on recommendation/approval of concerned HoD.",
+        "condition": "Kacha bill.",
+        "actor": "HoD/Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Petty Cash note sheets put up for approval of competent authority through concerned HoD for replenishment.",
+        "condition": "Replenishment needed.",
+        "actor": "Finance/HoD/Competent Authority",
+        "system_or_tool": "Note sheet"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 4.4 Procedure for Petty Cash Payments (a)(b)(c)(e)(g)"
+  },
+  {
+    "skill_name": "Process Security Service Payments",
+    "description": "Security guard payment verification and approval.",
+    "trigger": "Security service invoice received.",
+    "prerequisites": [
+      "Security contract active."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Route invoice for Security Service Charges through concerned HoD for Competent Authority approval.",
+        "condition": "Invoice received.",
+        "actor": "HoD/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Attach properly checked and verified attendance of Security Guards by concerned officer/HoD with invoice for payment.",
+        "condition": "Attendance verified.",
+        "actor": "Concerned Officer/HoD",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 4.5 Procedure for Security Service Payments (c)(d)"
+  },
+  {
+    "skill_name": "Process Advance Payments to Vendors",
+    "description": "Advance payment to vendors with bank guarantee or agreement.",
+    "trigger": "Advance payment required for items/services.",
+    "prerequisites": [
+      "Vendor requires advance."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Put up advance payment cases for prior Competent Authority approval through concerned HoD.",
+        "condition": "Advance needed.",
+        "actor": "Concerned Dept/HoD/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Accompany Proforma/Pre Receipt Invoice with approved note sheet for payment.",
+        "condition": "Approval obtained.",
+        "actor": "Vendor/Finance",
+        "system_or_tool": "Proforma Invoice"
+      },
+      {
+        "step_number": 3,
+        "action": "If company doesn't provide Proforma/Pre Receipt Invoice, advance request by company must accompany Note Sheet or advance request mentioned on Quotation.",
+        "condition": "No proforma.",
+        "actor": "Vendor/Finance",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Obtain Bank Guarantee from vendor if advance amount > Rs. 500,000.",
+        "condition": "High value advance.",
+        "actor": "Vendor/Finance",
+        "system_or_tool": "Bank Guarantee"
+      },
+      {
+        "step_number": 5,
+        "action": "If company unable to provide Bank Guarantee, sign formal agreement for cash security as last resort.",
+        "condition": "No bank guarantee.",
+        "actor": "Vendor/University",
+        "system_or_tool": "Formal Agreement"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 4.6 Procedure for Advance Payments (a-e)"
+  },
+  {
+    "skill_name": "Request Transport Facility",
+    "description": "Vehicle request for official duty and student medical emergencies.",
+    "trigger": "Official task or student medical emergency requires vehicle.",
+    "prerequisites": [
+      "Transport need identified."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Contact Transport Officer (Engr. Muhammad Hafeez Tunio) or Transport Assistant (Mr. Abid Ali Channa) for issuance of directions to drivers.",
+        "condition": "Transport needed.",
+        "actor": "Employee/Student/Warden",
+        "system_or_tool": "Phone/Email"
+      },
+      {
+        "step_number": 2,
+        "action": "During working hours (9 AM-5 PM), inform Transport Office as early as possible; for pre-planned cases, intimate at least 24/12 hours in advance via email with HoD/Sectional Head in loop with full justification.",
+        "condition": "Pre-planned official duty.",
+        "actor": "Requesting Official",
+        "system_or_tool": "Email"
+      },
+      {
+        "step_number": 3,
+        "action": "For suddenly arising need during duty hours, inform Transport Office reasonably soon; Transport Office checks vehicle/driver availability and informs accordingly.",
+        "condition": "Urgent official task.",
+        "actor": "Concerned Official/Transport Office",
+        "system_or_tool": "Phone/Email"
+      },
+      {
+        "step_number": 4,
+        "action": "For emergencies after working hours or at night, employees/students can avail Suzuki Bolan (Carry).",
+        "condition": "After-hours emergency.",
+        "actor": "Employee/Student",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Students in emergency request concerned wardens who contact transport officials; wardens may call night drivers directly in late night.",
+        "condition": "Student emergency.",
+        "actor": "Student/Warden/Transport",
+        "system_or_tool": "Phone"
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 2. PROCESS (2.1-2.5, 2.7)"
+  },
+  {
+    "skill_name": "Manage Experts Panel Activities",
+    "description": "Experts Panel responsibilities for journal ranking, paper review, research guidance, conference planning, editorial board selection.",
+    "trigger": "Experts Panel constituted.",
+    "prerequisites": [
+      "Panel members appointed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Guide in compiling list of national/international journals & conferences of high repute in all disciplines; rank them A, B, C category based on impact factor & international reputation.",
+        "condition": "Ongoing.",
+        "actor": "Experts Panel",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Review papers submitted by faculty/students for travel grant or publication fees; make recommendations to ORIC for acceptance/rejection with detailed feedback.",
+        "condition": "Papers submitted.",
+        "actor": "Experts Panel/ORIC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Oversee and guide faculty/students actively involved in research; provide necessary facilities (proof reading, clear/constructive/continuous/timely feedback on research projects/papers).",
+        "condition": "Ongoing.",
+        "actor": "Experts Panel",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Monitor research activities; promote inter & intra departmental research collaboration by building researcher teams on selected themes.",
+        "condition": "Ongoing.",
+        "actor": "Experts Panel",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Guide in planning and organizing national/international research conferences on themes related to disciplines offered.",
+        "condition": "Conference planning.",
+        "actor": "Experts Panel",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Help in selecting editor(s), associate editor(s), reviewer(s) for editorial board of journals published or to be published by university.",
+        "condition": "Journal launch.",
+        "actor": "Experts Panel",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (4). Experts Panel (d)(i-vi)"
+  },
+  {
+    "skill_name": "Manage Research Group Activities",
+    "description": "Department-level research group coordination and funding identification.",
+    "trigger": "Research group constituted at department level.",
+    "prerequisites": [
+      "Group formed."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Ensure smooth functioning and effective management of R&D activities at department level.",
+        "condition": "Ongoing.",
+        "actor": "Research Group",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Provide central place in department to coordinate R&D activities with other departments, faculty, students.",
+        "condition": "Ongoing.",
+        "actor": "Research Group",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Identify possible projects/sources of funding and convey to ORIC.",
+        "condition": "Ongoing.",
+        "actor": "Research Group/ORIC",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (5). Research Groups (b)(i-iii)"
+  },
+  {
+    "skill_name": "Initiate Research Project",
+    "description": "Research project initiation, PI/Co-PI assignment, overhead charges, proposal steps.",
+    "trigger": "Faculty member(s) initiate research project.",
+    "prerequisites": [
+      "Research idea identified."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Any member(s) of Sukkur IBA University can initiate a research project.",
+        "condition": "Initiation.",
+        "actor": "Faculty/Researcher",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Person initiating project is Principal Investigator (PI); preferable to have Co-PI to assist.",
+        "condition": "Team formed.",
+        "actor": "PI/Co-PI",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "For team projects, designate PI and team members (can be from other universities/R&D organizations).",
+        "condition": "Team project.",
+        "actor": "PI/Team",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "For external sponsorship, charge predetermined percentage as 'University Overheads' (public sector 15-20%, private sector 30-40% of total project cost).",
+        "condition": "External funding.",
+        "actor": "University/PI",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Include major steps in submitted research proposal: (1) Identification of research problem, (2) Literature review, (3) Specifying purpose, (4) Determine research questions/hypotheses, (5) Data collection, (6) Analyzing and interpreting data, (7) Reporting and evaluating research.",
+        "condition": "Proposal writing.",
+        "actor": "PI/Team",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (b) Procedure (i-iii)(v)(vi)"
+  },
+  {
+    "skill_name": "Enforce Research Proposal Submission Rules",
+    "description": "Mandatory annual research proposal submission and consequences for non-compliance.",
+    "trigger": "Annual cycle (Jan 1 - Dec 31) after policy enforcement.",
+    "prerequisites": [
+      "Faculty member (Professor, Associate Professor, Assistant Professor) status."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Each faculty member must submit at least one research proposal for funding to ORIC annually (Jan 1 - Dec 31).",
+        "condition": "Annual requirement.",
+        "actor": "Faculty Member",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "If not successful in first year, issue advisory note marked in ACR.",
+        "condition": "First year failure.",
+        "actor": "ORIC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "If still not successful in second year, issue warning letter placed in ACR; stop annual increment.",
+        "condition": "Second year failure.",
+        "actor": "ORIC/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "If PhD faculty still not successful in third year, ORIC recommends to VC for necessary action including possible termination of services.",
+        "condition": "Third year failure.",
+        "actor": "ORIC/VC",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (c) General Rules (i-iv)"
+  },
+  {
+    "skill_name": "Enforce Research Publication Requirements",
+    "description": "Mandatory annual research publication in referred journals and consequences for non-compliance.",
+    "trigger": "Annual cycle (Jan 1 - Dec 31) after policy enforcement.",
+    "prerequisites": [
+      "Faculty member (Professor, Associate Professor, Assistant Professor) status."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Faculty must publish at least one research article in referred international journal identified by Experts Panel annually.",
+        "condition": "Annual requirement.",
+        "actor": "Faculty Member",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "PhD students must produce at least two publications; MS students at least one in referred journal listed by Experts Panel.",
+        "condition": "Student requirement.",
+        "actor": "PhD/MS Students",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Arrange author order per research contribution; give preference to students when based on their work; encourage presentation at national/international forums.",
+        "condition": "Publication authorship.",
+        "actor": "Authors",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Provide publication/registration fee for ISI Indexed/Impact Factor journals.",
+        "condition": "Publication accepted.",
+        "actor": "University",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Make sponsorship available for book/chapter publication after evaluating research work, publishing agency, standing.",
+        "condition": "Book proposal.",
+        "actor": "University",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "If not published in first year, issue advisory note marked in ACR.",
+        "condition": "First year failure.",
+        "actor": "ORIC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "If still not published in second year, issue warning letter in ACR; stop annual increment.",
+        "condition": "Second year failure.",
+        "actor": "ORIC/Competent Authority",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "If still not published in third year, ORIC recommends to VC for necessary action including possible termination.",
+        "condition": "Third year failure.",
+        "actor": "ORIC/VC",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (a) Procedure (i-iv)(vi)(vii), (b) General Rules (i-iv)"
+  },
+  {
+    "skill_name": "Process Conference Travel Grant Sponsorship",
+    "description": "Eligibility and procedure for sponsoring research paper presentation at conferences.",
+    "trigger": "Faculty/postgraduate scholar has paper accepted at conference.",
+    "prerequisites": [
+      "Paper accepted."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Submit travel grant applications to ORIC at least 8 weeks before conference dates meeting HEC Conference Travel Grant Criteria.",
+        "condition": "Acceptance received.",
+        "actor": "Faculty/Scholar",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "If acceptance without peer review or only abstract/poster presentation, sponsorship may not be entertained.",
+        "condition": "Acceptance type.",
+        "actor": "ORIC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "For multi-authored papers, travel request only for first author unless first author unable to present due to exceptional circumstances.",
+        "condition": "Multi-author.",
+        "actor": "First Author/ORIC",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "Forward all requests to ORIC soon after acceptance notification for processing and approval.",
+        "condition": "Acceptance email.",
+        "actor": "Faculty/Scholar",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Submit conference proceedings back to ORIC for central repository.",
+        "condition": "Post-conference.",
+        "actor": "Faculty/Scholar",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Second sponsored visit only entertained if subsequent research published in journal identified by Experts Panel; may request registration fee sponsorship for subsequent papers in refereed international conference proceedings.",
+        "condition": "Repeat request.",
+        "actor": "Faculty/Scholar/ORIC",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (b) Eligibility (i-vi), (c) Procedure"
+  },
+  {
+    "skill_name": "Nominate Faculty for Awards",
+    "description": "Departmental faculty award nomination process.",
+    "trigger": "Award cycle.",
+    "prerequisites": [
+      "Eligible faculty in departments."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Nominate two faculty members from each department for award in their respective department, duly recommended by VC, ORIC, and Registrar; forward to VC for approval.",
+        "condition": "Nomination cycle.",
+        "actor": "Departments/VC/ORIC/Registrar",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section (c) Procedure (i)"
+  },
+  {
+    "skill_name": "Develop Case Study",
+    "description": "Case development (writing) process from identification to publication and promotion.",
+    "trigger": "Faculty member identifies company for case study.",
+    "prerequisites": [
+      "Faculty member initiates."
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "Issue and Company Identification: Faculty identifies company and submits short proposal for arranging interview.",
+        "condition": "Initiation.",
+        "actor": "Faculty Member",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 2,
+        "action": "Approaching Company: Case Research Center arranges meeting with company authorities at earliest.",
+        "condition": "Proposal approved.",
+        "actor": "Case Research Center",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 3,
+        "action": "Seeking Approval: Case Research Center seeks approval of travel and accommodation from Director Sukkur IBA on behalf of author(s).",
+        "condition": "Meeting arranged.",
+        "actor": "Case Research Center/Director",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 4,
+        "action": "First Draft Submission to Case Research Center.",
+        "condition": "Data collected.",
+        "actor": "Author(s)",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 5,
+        "action": "Buddy Review: Send case to at least two colleagues from Sukkur IBA with expertise in same domain for instant review and feedback.",
+        "condition": "First draft ready.",
+        "actor": "Case Research Center/Colleagues",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 6,
+        "action": "Case Test Class: Case Research Center arranges mock class session; one author teaches case in relevant class while other authors/colleagues attend and present observations.",
+        "condition": "Draft reviewed.",
+        "actor": "Case Research Center/Authors/Colleagues",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 7,
+        "action": "Review the Case (by authors): Based on class feedback, authors review case before submission.",
+        "condition": "Test class done.",
+        "actor": "Authors",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 8,
+        "action": "Submit for Publication: Authors submit for publication; Case Research Center facilitates if assistance needed.",
+        "condition": "Final draft ready.",
+        "actor": "Authors/Case Research Center",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 9,
+        "action": "Reward Claim: Case Research Center facilitates the process.",
+        "condition": "Published.",
+        "actor": "Case Research Center",
+        "system_or_tool": null
+      },
+      {
+        "step_number": 10,
+        "action": "Promotion: Published cases made available on Sukkur IBA website and other online platforms for promotion by Case Research Center.",
+        "condition": "Published.",
+        "actor": "Case Research Center",
+        "system_or_tool": null
+      }
+    ],
+    "edge_cases": [],
+    "source_reference": "Section 4.4 Case Development (Writing) Process (Steps 1-10)"
+  }
+]
