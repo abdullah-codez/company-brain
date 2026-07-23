@@ -1,5 +1,5 @@
-from state import RecruitmentState
-from tools import trigger_n8n_job_post
+from automations.recruitment.state import RecruitmentState
+from automations.recruitment.tools import trigger_n8n_job_post
 
 def job_poster_node(state: RecruitmentState) -> dict:
     print("\n👷 [Job Poster Agent]: Initiating Job Posting sequence...")

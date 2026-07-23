@@ -2,13 +2,13 @@ import json
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import MemorySaver
 
-from state import RecruitmentState
-
-from agent_orchestrator import orchestrator_node
-from agent_job_poster import job_poster_node
-from agent_assessment_dispatcher import assessment_dispatcher_node
-from agent_dynamic_worker import dynamic_worker_node
-from agent_custom_emailer import custom_emailer_node
+# Update these imports to full package paths:
+from automations.recruitment.state import RecruitmentState
+from automations.recruitment.agent_orchestrator import orchestrator_node
+from automations.recruitment.agent_job_poster import job_poster_node
+from automations.recruitment.agent_assessment_dispatcher import assessment_dispatcher_node
+from automations.recruitment.agent_dynamic_worker import dynamic_worker_node
+from automations.recruitment.agent_custom_emailer import custom_emailer_node
 
 # 1. Define the routing logic
 def route_workflow(state: RecruitmentState) -> str:

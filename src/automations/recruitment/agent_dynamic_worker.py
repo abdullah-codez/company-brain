@@ -1,5 +1,4 @@
-from state import RecruitmentState
-
+from automations.recruitment.state import RecruitmentState
 #its purpose it to take result from assesment site, and store it in Gdrive, if tool not found, it will notify.
 
 def dynamic_worker_node(state: RecruitmentState) -> dict:

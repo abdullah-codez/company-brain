@@ -1,7 +1,9 @@
 import json
 import os
-from state import RecruitmentState
-from tools import fetch_procedure_tool
+
+from automations.recruitment.state import RecruitmentState
+from automations.recruitment.tools import fetch_procedure_tool
+
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import PromptTemplate
 

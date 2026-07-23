@@ -1,6 +1,6 @@
 import json
-from state import RecruitmentState
-from tools import trigger_n8n_assessment_email
+from automations.recruitment.state import RecruitmentState
+from automations.recruitment.tools import trigger_n8n_assessment_email
 
 def assessment_dispatcher_node(state: RecruitmentState) -> dict:
     print("\n📧 [Assessment Dispatcher]: Initiating email sequence...")

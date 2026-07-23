@@ -5,9 +5,7 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 
 # 🆕 Import modular network hooks from your service file
-from reranker import get_query_embedding, get_reranked_results
-
-# ==========================================
+from conversational_pipeline.reranker import get_query_embedding, get_reranked_results# ==========================================
 # 1. Configuration & Initializations
 # ==========================================
 load_dotenv()
@@ -84,10 +82,72 @@ def generate_answer(query: str, context_blocks: list) -> str:
 # ==========================================
 # 3. Main RAG Execution Loop
 # ==========================================
+# ==========================================
+# 3. API Execution Function (NEW)
+# ==========================================
+def get_rag_response(query: str) -> dict:
+    """Headless RAG execution for the FastAPI backend."""
+    try:
+        # 1. Embed query
+        query_vector = get_query_embedding(query)
+        
+        # 2. Broad Vector Search
+        search_response = qdrant.query_points(
+            collection_name=COLLECTION_NAME,
+            query=query_vector,
+            limit=30,
+            with_payload=True 
+        )
+        qdrant_hits = search_response.points
+        
+        if not qdrant_hits:
+            return {"answer": "I'm sorry, but I couldn't find any documents matching your query.", "sources": []}
+            
+        # 3. Rerank
+        documents_to_rerank = [hit.payload.get("text", "") for hit in qdrant_hits]
+        rerank_results = get_reranked_results(query, documents_to_rerank)
+        rerank_results.sort(key=lambda x: x.get("relevance_score", 0), reverse=True)
+        top_5_reranked = rerank_results[:5]
+        
+        # 4. Postgres Mapping & Source Collection
+        parent_ids = set()
+        sources = []
+        for item in top_5_reranked:
+            idx = item["index"]
+            payload = qdrant_hits[idx].payload
+            p_id = payload.get("parent_id")
+            if p_id:
+                parent_ids.add(p_id)
+                # If you stored a filename/source in payload, extract it here. 
+                # Otherwise, fallback to parent_id
+                doc_source = payload.get("source", f"Document ID: {p_id}")
+                if doc_source not in sources:
+                    sources.append(doc_source)
+                    
+        context_blocks = retrieve_parent_texts(parent_ids)
+        
+        if not context_blocks:
+            return {"answer": "I found matching fragments but failed to resolve the parent documents.", "sources": []}
+            
+        # 5. Generate Answer
+        final_answer = generate_answer(query, context_blocks)
+        
+        return {
+            "answer": final_answer,
+            "sources": sources
+        }
+        
+    except Exception as e:
+        print(f"Pipeline Error: {e}")
+        return {"answer": f"An internal error occurred: {str(e)}", "sources": []}
+
+
+# ==========================================
+# 4. Main RAG Execution Loop (Updated for CLI testing)
+# ==========================================
 def run_rag_pipeline():
     print("=" * 80)
     print("🧠 COMPANY BRAIN V3 - ADVANCED MODULAR RAG")
-    print("   (Qdrant Search -> Service Rerank -> Postgres Map -> Gemini)")
     print("=" * 80)
     print("Type 'exit' to quit.\n")
     
@@ -96,61 +156,15 @@ def run_rag_pipeline():
         if not query: continue
         if query.lower() == 'exit': break
         
-        try:
-            # 1. Embed via Modular Service
-            print("   [1/5] Embedding query via service...")
-            query_vector = get_query_embedding(query)
-            
-            # 2. Broad Vector Search
-            print("   [2/5] Querying Qdrant index (Broad Net: Top 30)...")
-            search_response = qdrant.query_points(
-                collection_name=COLLECTION_NAME,
-                query=query_vector,
-                limit=30,
-                with_payload=True 
-            )
-            qdrant_hits = search_response.points
-            
-            if not qdrant_hits:
-                print("❌ No matching text blocks found.\n")
-                continue
-                
-            # 3. Rerank via Modular Service
-            print("   [3/5] Offloading to cross-encoder model for verification...")
-            documents_to_rerank = [hit.payload.get("text", "") for hit in qdrant_hits]
-            rerank_results = get_reranked_results(query, documents_to_rerank)
-            
-            # Sort explicitly by relevance score and extract top 5
-            rerank_results.sort(key=lambda x: x.get("relevance_score", 0), reverse=True)
-            top_5_reranked = rerank_results[:5]
-            
-            # 4. Relational Database Mapping (Unique Parents Only)
-            print("   [4/5] Pulling unbroken structural pages from Postgres...")
-            parent_ids = set()
-            for item in top_5_reranked:
-                idx = item["index"]
-                p_id = qdrant_hits[idx].payload.get("parent_id")
-                if p_id:
-                    parent_ids.add(p_id)
-                    
-            context_blocks = retrieve_parent_texts(parent_ids)
-            print(f"         -> Resolved to {len(context_blocks)} unique parent narrative block(s).")
-            
-            if not context_blocks:
-                print("❌ Failed to resolve relational database pointers.\n")
-                continue
-                
-            # 5. Execution and Structured Print
-            print("   [5/5] Grounding information inside context window...\n")
-            final_answer = generate_answer(query, context_blocks)
-            
-            print("✨ ANSWER:")
-            print("-" * 80)
-            print(final_answer)
-            print("-" * 80 + "\n")
-            
-        except Exception as e:
-            print(f"\n❌ Pipeline Error: {e}\n")
+        # Now the CLI just calls the same API function
+        result = get_rag_response(query)
+        
+        print("✨ ANSWER:")
+        print("-" * 80)
+        print(result["answer"])
+        if result["sources"]:
+            print("\n📚 Sources:", ", ".join(result["sources"]))
+        print("-" * 80 + "\n")
 
 if __name__ == "__main__":
     run_rag_pipeline()

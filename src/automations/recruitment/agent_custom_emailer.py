@@ -1,5 +1,5 @@
-from state import RecruitmentState
-from tools import trigger_n8n_custom_email
+from automations.recruitment.state import RecruitmentState
+from automations.recruitment.tools import trigger_n8n_custom_email
 
 def custom_emailer_node(state: RecruitmentState) -> dict:
     print("\n✉️ [Custom Email Agent]: Preparing to send final invitations...")
