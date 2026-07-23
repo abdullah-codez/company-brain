@@ -89,3 +89,7 @@ postgres_data/
 legacy-versions/company-brain-v1/handbook_source/
 
 legacy-versions/**/handbook_source/
+
+temp_*.txt
+temp_*.json
+*.json

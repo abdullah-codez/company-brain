@@ -16,30 +16,35 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 QDRANT_URL = "http://localhost:6337"
 EMBED_MODEL = "nvidia/llama-nemotron-embed-vl-1b-v2:free"
 COLLECTION_NAME = "procedural_library_v3"
-JSON_PATH = r"C:\Users\ADVANCE COMPUTERS\Desktop\company-brain-v3\src\procedural_pipeline\extracted_procedures\extracted_skills_raw_fullDoc.json"
 
-# 🚀 Optimized Batch Size: Keeps requests low, fits inside standard free-tier limits
+# Updated to point to the new JSON file
+JSON_PATH = r"C:\Users\ADVANCE COMPUTERS\Desktop\company-brain-v3\src\procedural_pipeline\extracted_procedures\extracted_skills_raw_v2.json"
+
 BATCH_SIZE = 20 
 
 qdrant = QdrantClient(url=QDRANT_URL)
 
 # ==========================================
-# EXTRA: SAFE COLLECTION CREATION CHECK
+# 2. FLUSH AND RECREATE COLLECTION
 # ==========================================
-# This automatically handles the 404 error if running on a fresh Qdrant DB
-if not qdrant.collection_exists(collection_name=COLLECTION_NAME):
-    print(f"Creating missing collection: '{COLLECTION_NAME}'...")
-    qdrant.create_collection(
-        collection_name=COLLECTION_NAME,
-        vectors_config=VectorParams(
-            size=2048, # Must match your nvidia/llama-nemotron-embed-vl-1b-v2 dimensions
-            distance=Distance.COSINE
-        ),
-    )
-    print("Collection initialized successfully!")
+# If the collection exists, delete it to wipe the old university docs
+if qdrant.collection_exists(collection_name=COLLECTION_NAME):
+    print(f"🧹 Flushing old embeddings from collection: '{COLLECTION_NAME}'...")
+    qdrant.delete_collection(collection_name=COLLECTION_NAME)
+
+# Create a fresh, empty collection
+print(f"🏗️ Creating fresh collection: '{COLLECTION_NAME}'...")
+qdrant.create_collection(
+    collection_name=COLLECTION_NAME,
+    vectors_config=VectorParams(
+        size=2048, 
+        distance=Distance.COSINE
+    ),
+)
+print("✅ Collection initialized successfully!")
 
 # ==========================================
-# 2. BATCH EMBEDDING FUNCTION
+# 3. BATCH EMBEDDING FUNCTION
 # ==========================================
 def get_embeddings_batch(texts: list) -> list:
     """Sends a batch of texts to OpenRouter in ONE request."""
@@ -54,7 +59,7 @@ def get_embeddings_batch(texts: list) -> list:
     return [item["embedding"] for item in response.json()["data"]]
 
 # ==========================================
-# 3. PIPELINE
+# 4. PIPELINE
 # ==========================================
 def run_procedural_embedder():
     with open(JSON_PATH, "r", encoding="utf-8") as f:
@@ -62,40 +67,34 @@ def run_procedural_embedder():
 
     print(f"🚀 Loaded {len(skills)} procedures. Starting batch embedding...")
 
-    # Prepare data structures
     all_points = []
     
-    # Process skills in batches
     for i in range(0, len(skills), BATCH_SIZE):
         batch = skills[i : i + BATCH_SIZE]
         print(f"📦 Processing batch { (i // BATCH_SIZE) + 1 } (Skills {i} to {i + len(batch)})")
         
-        # 1. Convert JSON objects to text representation for embedding
         batch_texts = []
         for skill in batch:
+            # Updated to use the new schema keys: 'title' and 'desc'
             text = f"Procedure: {skill['skill_name']}. Description: {skill['description']}. Steps: " + \
-                   " ".join([f"{s['step_number']}: {s['action']}" for s in skill['steps']])
+                   " ".join([f"{s['step_number']}: {s['title']} - {s['desc']}" for s in skill['steps']])
             batch_texts.append(text)
             
-        # 2. Get embeddings for the WHOLE batch at once
         vectors = get_embeddings_batch(batch_texts)
         
-        # 3. Prepare Points
         for idx, skill in enumerate(batch):
             all_points.append(PointStruct(
                 id=str(uuid.uuid4()),
                 vector=vectors[idx],
-                payload=skill # Store the full JSON object
+                payload=skill 
             ))
             
-        # 4. Respect the Free API
         print("   -> Cooldown to prevent rate limiting...")
         time.sleep(4)
 
-    # Final Upsert
     print(f"💾 Uploading {len(all_points)} vectors to Qdrant...")
     qdrant.upsert(collection_name=COLLECTION_NAME, points=all_points)
-    print("✅ Successfully ingested all procedures.")
+    print("✅ Successfully ingested all new procedures.")
 
 if __name__ == "__main__":
     run_procedural_embedder()

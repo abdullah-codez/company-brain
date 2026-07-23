@@ -47,10 +47,12 @@ class EdgeCase(BaseModel):
 
 class ProcedureStep(BaseModel):
     step_number: int = Field(description="The chronological order of the step")
-    action: str = Field(description="The specific, executable instruction for this step")
+    title: str = Field(description="A short, 2-to-4 word summary of the step (e.g., 'Post Job', 'Dispatch Assessments')")
+    desc: str = Field(description="The specific, executable instruction or action for this step")
+    ats_criteria: Optional[str] = Field(default=None, description="Strict, binary grading rules if the step involves candidate screening. Otherwise, leave null.")
     condition: Optional[str] = Field(default=None, description="Only perform this step IF this condition is met")
     actor: Optional[str] = Field(default=None, description="The specific role, team, or user responsible")
-    system_or_tool: Optional[str] = Field(default=None, description="The software, platform, or portal required")
+    system_or_tool: Optional[str] = Field(default=None, description="The software, platform, or portal required (e.g., 'n8n_discord', 'n8n_email')")
 
 class WorkflowSkill(BaseModel):
     skill_name: str = Field(description="A clear, verb-driven name for the procedure")
@@ -67,6 +69,7 @@ class MultipleWorkflowSkills(BaseModel):
 # ==========================================
 # 3. LLM CHAINS
 # ==========================================
+# (Keep your Gemini setup exactly the same)
 gemini_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=GOOGLE_API_KEY, temperature=0)
 
 gemini_prompt = PromptTemplate.from_template(
@@ -85,6 +88,7 @@ gemini_prompt = PromptTemplate.from_template(
 )
 gemini_chain = gemini_prompt | gemini_llm
 
+# (Nemotron Setup)
 nemotron_llm = ChatOpenAI(
     model="nvidia/nemotron-3-ultra-550b-a55b:free",
     openai_api_key=OPENROUTER_API_KEY,
@@ -98,15 +102,17 @@ nemotron_prompt = PromptTemplate.from_template(
     Read the following pre-filtered procedural text and extract EVERY distinct procedure into the requested JSON format.
     
     CRITICAL RULES:
-    1. Do NOT bundle different business goals into a single procedure. Extract them separately.
-    2. Ensure the steps are chronological and actionable.
-    3. If information for a field is not present, leave it null or empty.
+    1. Ensure the 'desc' field contains actionable instructions.
+    2. Generate a concise 2-4 word 'title' for each step.
+    3. If a step involves hiring, evaluating, or screening candidates, extract any strict grading rules into 'ats_criteria'.
+    4. Do NOT bundle different business goals into a single procedure. Extract them separately.
+    5. Ensure the steps are chronological and actionable.
+    6. If information for a field is not present, leave it null or empty.
     
     Filtered Procedural Text:
     {filtered_text}"""
 )
 nemotron_chain = nemotron_prompt | nemotron_structured
-
 # ==========================================
 # 4. CUSTOM PRE-PROCESSING LOGIC
 # ==========================================
@@ -191,7 +197,7 @@ def run_full_context_pipeline():
     # 6. SAVE AGGREGATED JSON
     # ==========================================
     if all_extracted_skills:
-        output_file = OUTPUT_DIR / "extracted_skills_raw.json"
+        output_file = OUTPUT_DIR / "extracted_skills_raw_v2.json"
         try:
             with open(output_file, "w", encoding="utf-8") as f:
                 json.dump(all_extracted_skills, f, indent=2)

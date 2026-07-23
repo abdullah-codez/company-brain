@@ -42,13 +42,18 @@ def get_query_embedding(text: str) -> list:
 # ==========================================
 # 2. DATA MODELS
 # ==========================================
+# ==========================================
+# 2. DATA MODELS (Updated for V2 Schema)
+# ==========================================
 class EdgeCase(BaseModel):
     condition: str
     resolution: str
 
 class ProcedureStep(BaseModel):
     step_number: int
-    action: str
+    title: str
+    desc: str
+    ats_criteria: Optional[str] = None
     condition: Optional[str] = None
     actor: Optional[str] = None
     system_or_tool: Optional[str] = None
@@ -62,7 +67,6 @@ class WorkflowSkill(BaseModel):
     edge_cases: List[EdgeCase] = Field(default_factory=list)
     source_reference: Optional[str] = None
 
-# 🆕 Parent Wrapper model to hold both structural JSON and simple text summary
 class ProceduralResponse(BaseModel):
     selected_procedure: WorkflowSkill = Field(
         description="The full, undamaged structured workflow data matching the best candidate."
@@ -75,7 +79,6 @@ class ProceduralResponse(BaseModel):
 # 3. RETRIEVAL LOGIC
 # ==========================================
 def select_and_explain_skill(query: str, candidates: List[dict]) -> ProceduralResponse:
-    """Uses Gemini to pick the best workflow and generate a layperson explanation."""
     selection_prompt = PromptTemplate.from_template(
         """You are an advanced operations assistant and customer-facing support agent.
         
@@ -83,20 +86,17 @@ def select_and_explain_skill(query: str, candidates: List[dict]) -> ProceduralRe
         1. Review the User Query and analyze the candidate procedural JSON objects provided.
         2. Identify the SINGLE most relevant procedure that answers the query.
         3. Fill the 'selected_procedure' field with that exact structure.
-        4. In the 'human_explanation' field, write a friendly, highly clear, numbered step-by-step summary explaining the entire process so a complete layperson can understand exactly what needs to happen. Do not speak in technical schema variables; explain the real-world action.
+        4. In the 'human_explanation' field, write a friendly, highly clear, numbered step-by-step summary explaining the entire process.
         
         User Query: {query}
         Candidate JSON Skills: {candidates}"""
     )
-    # Target our wrapper model for structured generation
     chain = selection_prompt | llm.with_structured_output(ProceduralResponse)
     return chain.invoke({"query": query, "candidates": json.dumps(candidates)})
 
-def procedural_rag_pipeline(user_query: str, top_k: int = 3):
-    # 1. Embed locally using Nemotron
+def procedural_rag_pipeline(user_query: str, top_k: int = 3) -> dict:
     query_vector = get_query_embedding(user_query)
     
-    # 2. Query Qdrant
     search_results = qdrant.query_points(
         collection_name=COLLECTION_NAME, 
         query=query_vector, 
@@ -105,24 +105,15 @@ def procedural_rag_pipeline(user_query: str, top_k: int = 3):
     ).points
 
     if not search_results:
-        return "⚠ No matching procedural skills found."
+        return {} # Return empty dictionary if nothing is found
 
-    # 3. Route to Gemini for routing and explanation generation
     response_block = select_and_explain_skill(user_query, [hit.payload for hit in search_results])
     
-    # Format a beautiful terminal breakdown
-    output_string = "✨ PRODUCURAL RETRIEVAL PIPELINE ANSWER:\n"
-    output_string += "=" * 80 + "\n"
-    output_string += "📝 LAYMAN'S EXPLANATION:\n"
-    output_string += "-" * 80 + "\n"
-    output_string += f"{response_block.human_explanation}\n\n"
-    output_string += "🛠️ STRUCTURED EXECUTION DATA (JSON):\n"
-    output_string += "-" * 80 + "\n"
-    output_string += json.dumps(response_block.selected_procedure.model_dump(), indent=2)
-    output_string += "\n" + "=" * 80
-    
-    return output_string
+    # We strip out the explanation and terminal formatting here.
+    # Return ONLY the pure dictionary so the Orchestrator can write it to temp_procedure_edit.json
+    return response_block.selected_procedure.model_dump()
 
 if __name__ == "__main__":
-    test_query = "what is the recruitment process in IBA, for employees?"
-    print(procedural_rag_pipeline(test_query))
+    # If run standalone, it will print the raw dictionary to the terminal
+    test_query = "what is the step step employee recruitment process."
+    print(json.dumps(procedural_rag_pipeline(test_query), indent=2))
