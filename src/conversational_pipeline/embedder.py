@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from conversational_pipeline.chunker import process_document, init_db
+#from chunker import process_document, init_db, FLUSH_POSTGRES
 
 # Load Environment Variables
 load_dotenv()
@@ -27,6 +28,20 @@ COLLECTION_NAME = "doc_store_children_v3"  # 🆕 V3 specific collection
 BATCH_SIZE = 95 
 
 qdrant = QdrantClient(url=QDRANT_URL)
+
+
+# def FLUSH_QDRANT():
+#     """⚠️ TEMPORARY FUNCTION: Drops the Qdrant collection."""
+#     print("🧹 Flushing Qdrant collection...")
+#     try:
+#         if qdrant.collection_exists(collection_name=COLLECTION_NAME):
+#             qdrant.delete_collection(collection_name=COLLECTION_NAME)
+#             print(f"✅ Qdrant collection '{COLLECTION_NAME}' deleted.")
+#         else:
+#             print(f"ℹ️ Qdrant collection '{COLLECTION_NAME}' already empty.")
+#     except Exception as e:
+#         print(f"⚠️ Qdrant Flush Error: {e}")
+
 
 def get_embeddings(texts: list) -> list:
     """Calls OpenRouter API to convert a list of strings into vector arrays."""
@@ -127,4 +142,11 @@ def embed_and_store():
     print("\n🎉 PHASE 3 INGESTION COMPLETE: Parents in Postgres, Children in Qdrant!")
 
 if __name__ == "__main__":
+    
+    # --- RUN THESE ONCE, THEN DELETE THEM ---
+ #   FLUSH_POSTGRES()
+ #   FLUSH_QDRANT()
+    # ----------------------------------------
+    
+    # Run your normal pipeline
     embed_and_store()

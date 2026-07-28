@@ -5,7 +5,9 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 
 # 🆕 Import modular network hooks from your service file
-from conversational_pipeline.reranker import get_query_embedding, get_reranked_results# ==========================================
+from conversational_pipeline.reranker import get_query_embedding, get_reranked_results
+#from reranker import get_query_embedding, get_reranked_results
+
 # 1. Configuration & Initializations
 # ==========================================
 load_dotenv()

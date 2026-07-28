@@ -23,6 +23,21 @@ DB_PARAMS = {
     "port": "5434" 
 }
 
+# def FLUSH_POSTGRES():
+#     """⚠️ TEMPORARY FUNCTION: Drops the parent_chunks table."""
+#     print("\n🧹 Flushing PostgreSQL 'parent_chunks' table...")
+#     try:
+#         conn = psycopg2.connect(**DB_PARAMS)
+#         cur = conn.cursor()
+#         cur.execute("DROP TABLE IF EXISTS parent_chunks;")
+#         conn.commit()
+#         cur.close()
+#         conn.close()
+#         print("✅ PostgreSQL table flushed.")
+#     except Exception as e:
+#         print(f"⚠️ PostgreSQL Flush Error: {e}")
+
+
 # 2. Database Functions
 def init_db():
     """Creates the v3 parent_chunks table if it doesn't exist."""
