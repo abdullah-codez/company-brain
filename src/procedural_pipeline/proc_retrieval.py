@@ -23,7 +23,7 @@ llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=GOOGLE_API
 
 # ==========================================
 # 1. LOCAL EMBEDDING LOGIC
-# ==========================================
+# # ==========================================
 def get_query_embedding(text: str) -> list:
     """Performs query embedding locally using the specified Nemotron model."""
     headers = {
@@ -36,9 +36,33 @@ def get_query_embedding(text: str) -> list:
         json={"model": EMBED_MODEL, "input": [text]}
     )
     if response.status_code != 200:
+
         raise Exception(f"Embedding API Error {response.status_code}: {response.text}")
     return response.json()["data"][0]["embedding"]
-
+# def get_query_embedding(text: str) -> list:
+#     """Performs query embedding locally using the specified Nemotron model."""
+#     headers = {
+#         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+#         "Content-Type": "application/json"
+#     }
+#     response = requests.post(
+#         "https://openrouter.ai/api/v1/embeddings", 
+#         headers=headers, 
+#         json={"model": EMBED_MODEL, "input": [text]}
+#     )
+    
+#     if response.status_code != 200:
+#         raise Exception(f"Embedding API Error {response.status_code}: {response.text}")
+        
+#     response_json = response.json()
+    
+#     # --- 🛡️ NEW SAFETY CHECK ---
+#     if "data" not in response_json:
+#         print(f"\n🚨 Unexpected API Response from OpenRouter:")
+#         print(json.dumps(response_json, indent=2))
+#         raise KeyError("The 'data' key was missing from the OpenRouter response. See the printed JSON above for the error details.")
+        
+#     return response_json["data"][0]["embedding"]
 # ==========================================
 # 2. DATA MODELS
 # ==========================================
@@ -68,13 +92,13 @@ class WorkflowSkill(BaseModel):
     source_reference: Optional[str] = None
 
 class ProceduralResponse(BaseModel):
-    selected_procedure: WorkflowSkill = Field(
-        description="The full, undamaged structured workflow data matching the best candidate."
+    selected_procedure: Optional[WorkflowSkill] = Field(
+        default=None,
+        description="The full structured workflow. Leave this null/empty if the candidates are irrelevant to the query."
     )
     human_explanation: str = Field(
-        description="A simple, clear, numbered step-by-step summary written for a layman to instantly understand the workflow."
+        description="A simple summary of the workflow, or an apology stating no relevant procedure was found."
     )
-
 # ==========================================
 # 3. RETRIEVAL LOGIC
 # ==========================================
@@ -85,8 +109,9 @@ def select_and_explain_skill(query: str, candidates: List[dict]) -> ProceduralRe
         TASK:
         1. Review the User Query and analyze the candidate procedural JSON objects provided.
         2. Identify the SINGLE most relevant procedure that answers the query.
-        3. Fill the 'selected_procedure' field with that exact structure.
-        4. In the 'human_explanation' field, write a friendly, highly clear, numbered step-by-step summary explaining the entire process.
+        3. If a relevant procedure exists, fill the 'selected_procedure' field with that exact structure.
+        4. CRITICAL: If the query and the extracted procedures are completely irrelevant to each other, you MUST leave the 'selected_procedure' field null/empty.
+        5. In the 'human_explanation' field, write a numbered summary of the process, OR state that no relevant procedure was found.
         
         User Query: {query}
         Candidate JSON Skills: {candidates}"""
@@ -105,15 +130,17 @@ def procedural_rag_pipeline(user_query: str, top_k: int = 3) -> dict:
     ).points
 
     if not search_results:
-        return {} # Return empty dictionary if nothing is found
+        return {} 
 
     response_block = select_and_explain_skill(user_query, [hit.payload for hit in search_results])
     
-    # We strip out the explanation and terminal formatting here.
-    # Return ONLY the pure dictionary so the Orchestrator can write it to temp_procedure_edit.json
+    # NEW SAFETY CHECK: If the LLM deemed it irrelevant and returned None
+    if not response_block.selected_procedure:
+        print("[Retrieval] ⚠️ LLM determined candidates were irrelevant to the query.")
+        return {}
+        
     return response_block.selected_procedure.model_dump()
-
 if __name__ == "__main__":
     # If run standalone, it will print the raw dictionary to the terminal
-    test_query = "what is the step step employee recruitment process."
+    test_query = "what is the step by step Internal Job Application Process?"
     print(json.dumps(procedural_rag_pipeline(test_query), indent=2))

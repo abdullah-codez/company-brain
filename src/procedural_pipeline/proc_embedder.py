@@ -25,23 +25,35 @@ BATCH_SIZE = 20
 qdrant = QdrantClient(url=QDRANT_URL)
 
 # ==========================================
-# 2. FLUSH AND RECREATE COLLECTION
+# 2. TEMPORARY FLUSH & SETUP FUNCTIONS
 # ==========================================
-# If the collection exists, delete it to wipe the old university docs
-if qdrant.collection_exists(collection_name=COLLECTION_NAME):
-    print(f"🧹 Flushing old embeddings from collection: '{COLLECTION_NAME}'...")
-    qdrant.delete_collection(collection_name=COLLECTION_NAME)
+# def ONE_TIME_FLUSH():
+#     """⚠️ TEMPORARY FUNCTION: Drops the Qdrant collection."""
+#     print(f"\n🚨 STARTING ONE-TIME FLUSH FOR '{COLLECTION_NAME}' 🚨")
+#     try:
+#         if qdrant.collection_exists(collection_name=COLLECTION_NAME):
+#             qdrant.delete_collection(collection_name=COLLECTION_NAME)
+#             print(f"✅ Qdrant: Collection '{COLLECTION_NAME}' successfully deleted.")
+#         else:
+#             print(f"ℹ️ Qdrant: Collection '{COLLECTION_NAME}' was already empty/missing.")
+#     except Exception as e:
+#         print(f"⚠️ Qdrant Flush Error: {e}")
+#     print("🚨 FLUSH COMPLETE. 🚨\n")
 
-# Create a fresh, empty collection
-print(f"🏗️ Creating fresh collection: '{COLLECTION_NAME}'...")
-qdrant.create_collection(
-    collection_name=COLLECTION_NAME,
-    vectors_config=VectorParams(
-        size=2048, 
-        distance=Distance.COSINE
-    ),
-)
-print("✅ Collection initialized successfully!")
+def setup_collection():
+    """Creates a fresh collection if it doesn't exist."""
+    if not qdrant.collection_exists(collection_name=COLLECTION_NAME):
+        print(f"🏗️ Creating fresh collection: '{COLLECTION_NAME}'...")
+        qdrant.create_collection(
+            collection_name=COLLECTION_NAME,
+            vectors_config=VectorParams(
+                size=2048, 
+                distance=Distance.COSINE
+            ),
+        )
+        print("✅ Collection initialized successfully!")
+    else:
+        print(f"✅ Collection '{COLLECTION_NAME}' already exists and is ready.")
 
 # ==========================================
 # 3. BATCH EMBEDDING FUNCTION
@@ -97,4 +109,10 @@ def run_procedural_embedder():
     print("✅ Successfully ingested all new procedures.")
 
 if __name__ == "__main__":
+    # --- RUN THIS ONCE, THEN DELETE IT ---
+    #ONE_TIME_FLUSH()
+    # -------------------------------------
+    
+    # Setup collection and run normal pipeline
+    setup_collection()
     run_procedural_embedder()

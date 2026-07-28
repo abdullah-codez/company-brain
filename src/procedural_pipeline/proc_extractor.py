@@ -49,7 +49,10 @@ class ProcedureStep(BaseModel):
     step_number: int = Field(description="The chronological order of the step")
     title: str = Field(description="A short, 2-to-4 word summary of the step (e.g., 'Post Job', 'Dispatch Assessments')")
     desc: str = Field(description="The specific, executable instruction or action for this step")
-    ats_criteria: Optional[str] = Field(default=None, description="Strict, binary grading rules if the step involves candidate screening. Otherwise, leave null.")
+    evaluation_criteria: Optional[str] = Field(
+        default=None, 
+        description="Strict, binary validation rules, grading thresholds, or eligibility criteria for passing this step (e.g., ATS pass rules, expense limits, SLA metrics). Otherwise null."
+    )
     condition: Optional[str] = Field(default=None, description="Only perform this step IF this condition is met")
     actor: Optional[str] = Field(default=None, description="The specific role, team, or user responsible")
     system_or_tool: Optional[str] = Field(default=None, description="The software, platform, or portal required (e.g., 'n8n_discord', 'n8n_email')")
@@ -69,12 +72,12 @@ class MultipleWorkflowSkills(BaseModel):
 # ==========================================
 # 3. LLM CHAINS
 # ==========================================
-# (Keep your Gemini setup exactly the same)
-gemini_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=GOOGLE_API_KEY, temperature=0)
+# Stage 2 LLM: Gemini Noise Filter
+gemini_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", google_api_key=GOOGLE_API_KEY, temperature=0)
 
 gemini_prompt = PromptTemplate.from_template(
     """You are a strict technical editor preparing data for an AI agent.
-    Read the following heavily pre-filtered corporate document and extract ONLY the text that contains complex, multi-step procedures or workflows.
+    Read the following pre-filtered corporate document and extract ONLY the text that contains complex, multi-step procedures or workflows.
     
     CRITICAL RULES:
     1. If the document contains NO concrete, multi-step instructions, you MUST return the exact word: NONE.
@@ -88,7 +91,7 @@ gemini_prompt = PromptTemplate.from_template(
 )
 gemini_chain = gemini_prompt | gemini_llm
 
-# (Nemotron Setup)
+# Stage 3 LLM: Nemotron Structured Extractor
 nemotron_llm = ChatOpenAI(
     model="nvidia/nemotron-3-ultra-550b-a55b:free",
     openai_api_key=OPENROUTER_API_KEY,
@@ -98,21 +101,36 @@ nemotron_llm = ChatOpenAI(
 nemotron_structured = nemotron_llm.with_structured_output(MultipleWorkflowSkills)
 
 nemotron_prompt = PromptTemplate.from_template(
-    """You are an operations analyst building an execution library for an AI Agent.
-    Read the following pre-filtered procedural text and extract EVERY distinct procedure into the requested JSON format.
+    """You are an operations analyst building an enterprise execution library for an AI Agent.
+    Read the following pre-filtered procedural text and extract high-value operational procedures into the requested JSON format.
     
-    CRITICAL RULES:
-    1. Ensure the 'desc' field contains actionable instructions.
-    2. Generate a concise 2-4 word 'title' for each step.
-    3. If a step involves hiring, evaluating, or screening candidates, extract any strict grading rules into 'ats_criteria'.
-    4. Do NOT bundle different business goals into a single procedure. Extract them separately.
-    5. Ensure the steps are chronological and actionable.
-    6. If information for a field is not present, leave it null or empty.
+    CRITICAL SCOPE & GRANULARITY RULES (THE GOLDEN MEAN):
+    
+    1. END-TO-END LIFECYCLES (DO NOT OVER-FRAGMENT):
+       Group sequential phases that belong to the same overarching operational lifecycle into ONE unified procedure.
+       - GOOD EXAMPLE: A full hiring drive consisting of (1) Post Vacancy -> (2) Screen Candidates -> (3) Conduct Assessments -> (4) Final Interviews -> (5) Issue Offer Letter should be extracted as ONE single "End-to-End Recruitment Process" procedure with sequential steps.
+       - BAD EXAMPLE: Splitting the above into 5 separate mini-procedures ("Post Job", "Screen Job", "Interview Job", etc.).
+    
+    2. DISTINCT BUSINESS GOALS (DO NOT OVER-CONSOLIDATE):
+       Extract a separate procedure ONLY when the text describes an entirely different operational objective, a distinct employee cadre/type, or an independent initiation trigger.
+       - DISTINCT EXAMPLES THAT MUST BE SEPARATE PROCEDURES:
+         * "Regular Faculty Appointment" vs. "Visiting Faculty Engagement" (Different tracks)
+         * "Recruitment Process" vs. "Hostel Allotment" vs. "Faculty Laptop Loan" vs. "Resignation Processing" (Completely different goals)
+    
+    3. STEP DETAIL & SCHEMA MAPPING:
+       - Ensure each step's 'desc' contains explicit, actionable instructions.
+       - Generate a concise 2-to-4 word 'title' for each step (e.g., 'Post Vacancy', 'Filter Scores').
+       - Extract strict validation rules, grading thresholds, or passing criteria into 'evaluation_criteria'.
+       - Identify the responsible 'actor' (e.g., 'HRU', 'Selection Board', 'Hiring Manager') and 'system_or_tool' if mentioned.
+    
+    4. NULL HANDLING:
+       - If information for a field (like condition, system_or_tool, prerequisites) is not mentioned in the text, leave it null or empty. Do NOT invent tools.
     
     Filtered Procedural Text:
     {filtered_text}"""
 )
 nemotron_chain = nemotron_prompt | nemotron_structured
+
 # ==========================================
 # 4. CUSTOM PRE-PROCESSING LOGIC
 # ==========================================
@@ -169,7 +187,7 @@ def run_full_context_pipeline():
             llm_filtered_text = filtered_response.content.strip()
             
             if llm_filtered_text == "NONE" or not llm_filtered_text:
-                print("   ⚠ Gemini found no procedural slop to clear. Moving to next file.")
+                print("   ⚠ Gemini found no procedural content. Moving to next file.")
                 continue
                 
             print("   ✅ Gemini successfully isolated procedural instructions.")
@@ -182,7 +200,7 @@ def run_full_context_pipeline():
                 print("   ⚠ Nemotron extracted no valid procedures.")
                 continue
             
-            print(f"   ✅ Nemotron generated {len(result.skills)} structured JSON procedures.")
+            print(f"   ✅ Nemotron generated {len(result.skills)} structured JSON procedure(s).")
             
             # Aggregate results
             for skill in result.skills:
