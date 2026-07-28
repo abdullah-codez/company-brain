@@ -9,6 +9,9 @@ project_root = os.path.abspath(os.path.join(current_dir, "..", ".."))
 if project_root not in sys.path:
     sys.path.append(project_root)
 
+# ---> NEW: Define the absolute path to config.json here <---
+CONFIG_PATH = os.path.join(current_dir, "config.json")
+
 # Import the live RAG pipeline
 from procedural_pipeline.proc_retrieval import procedural_rag_pipeline
 
@@ -27,11 +30,10 @@ def fetch_procedure_tool(query: str) -> dict:
         
     return retrieved_json
 
-# ... (Keep your trigger_n8n_job_post, trigger_n8n_assessment_email, and trigger_n8n_custom_email functions below here) ...
-
 def trigger_n8n_job_post(payload: dict) -> str:
     """Fires the webhook to your local n8n instance."""
-    with open("config.json", "r") as f:
+    # ---> NEW: Use absolute path <---
+    with open(CONFIG_PATH, "r") as f:
         config = json.load(f)
     
     webhook_url = config.get("n8n_job_posting_webhook")
@@ -44,10 +46,10 @@ def trigger_n8n_job_post(payload: dict) -> str:
     except Exception as e:
         return f"Failed: {str(e)}"
     
-    
 def trigger_n8n_assessment_email(payload: dict) -> str:
     """Fires the webhook to dispatch assessment emails via n8n."""
-    with open("config.json", "r") as f:
+    # ---> NEW: Use absolute path <---
+    with open(CONFIG_PATH, "r") as f:
         config = json.load(f)
     
     webhook_url = config.get("n8n_assessment_webhook")
@@ -62,7 +64,8 @@ def trigger_n8n_assessment_email(payload: dict) -> str:
     
 def trigger_n8n_custom_email(payload: dict) -> str:
     """Fires the webhook to dispatch custom final invitations via n8n."""
-    with open("config.json", "r") as f:
+    # ---> NEW: Use absolute path <---
+    with open(CONFIG_PATH, "r") as f:
         config = json.load(f)
     
     webhook_url = config.get("n8n_custom_email_webhook")

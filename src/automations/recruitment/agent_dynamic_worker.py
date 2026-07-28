@@ -12,7 +12,7 @@ def dynamic_worker_node(state: RecruitmentState) -> dict:
     
     print(f"\n⚙️ [Worker Agent]: Analyzing Step {step_idx}...")
     print(f"⚙️ [Worker Agent]: Searching capability registry for tool: '{required_tool}'...")
-    from tools import KNOWN_TOOLS
+    from automations.recruitment.tools import KNOWN_TOOLS
 
     # The Deterministic Tool Search
     if required_tool not in KNOWN_TOOLS:
