@@ -1,0 +1,114 @@
+{
+  "name": "custom_email_automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "custom-email",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "793acd83-6b14-4014-93c1-c67d1d9ada4e",
+      "name": "Webhook",
+      "webhookId": "dde5a778-77bf-4a0e-a34a-753e5aad2433"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Cognimind Internship Update",
+        "emailType": "text",
+        "message": "={{ $('Webhook').first().json.email_body.replace('Name', $json.Name) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "e4797940-1b03-467e-81e4-1f3027d77de3",
+      "name": "Send a message",
+      "webhookId": "677b1793-5456-4271-bb90-832a1506061d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gYFlNjH5byNZMQQT",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "nAVATxVGOww5HUSx",
+          "mode": "list",
+          "cachedResultName": "Assessment_Test_Passed",
+          "cachedResultUrl": "/projects/3GKuiZUCqPMW1cNt/datatables/nAVATxVGOww5HUSx"
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1f2ac72f-20ac-4fb8-8eb2-c100e0551f22",
+      "name": "Get row(s)"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "email_body": "Dear Name,\n\nWe are pleased to inform you that you have been selected, kindly visit NSTP office this friday by 9am. Best Regrds"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8d77226f-ca42-41ed-928a-4f4a3adcd266",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8948ee9dea5e03b6d1d6f38472e8c74ad86ace6b989baf86a01c81dd65f063f1"
+  },
+  "nodeGroups": [],
+  "id": "LsQ46GGQ5gIrOor4",
+  "tags": []
+}

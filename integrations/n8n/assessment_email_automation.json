@@ -1,0 +1,119 @@
+{
+  "name": "assessment_email_automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "assessment-email",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d211e365-626b-47f2-9a8d-d95237196cfe",
+      "name": "Webhook",
+      "webhookId": "dde5a778-77bf-4a0e-a34a-753e5aad2433"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yF9B84VX10HmBhXAqeJ6Y2vZrmW64gI46-1EVrbYEBo",
+          "mode": "list",
+          "cachedResultName": "Screened_resume_info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yF9B84VX10HmBhXAqeJ6Y2vZrmW64gI46-1EVrbYEBo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yF9B84VX10HmBhXAqeJ6Y2vZrmW64gI46-1EVrbYEBo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "fbfcb73f-1c83-42c4-b356-dd7e28a3c59e",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pnRYG7GYSuMA6R09",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Cognimind Internship Update",
+        "emailType": "text",
+        "message": "=Dear {{ $json.Name }},\nThank you for applying to Cognimind. We reviewed your resume and are excited to move you forward to the next stage of our hiring process!The next step is a short, online assessment test to better understand your skills.\n\nAssessment Link: {{ $('Webhook').item.json.body.test_link }}\nPlease complete this assessment within 4 days. It should take approximately 20 minutes of your time.If you have any questions, feel free to reply directly to this email.\nGood luck!Best regards",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "adc60346-eedd-422c-a177-4078534f69c3",
+      "name": "Send a message",
+      "webhookId": "677b1793-5456-4271-bb90-832a1506061d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gYFlNjH5byNZMQQT",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f1110824-b356-4470-bad7-6d6995517e21",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8948ee9dea5e03b6d1d6f38472e8c74ad86ace6b989baf86a01c81dd65f063f1"
+  },
+  "nodeGroups": [],
+  "id": "c7j2XgFkRcDJcjHU",
+  "tags": []
+}

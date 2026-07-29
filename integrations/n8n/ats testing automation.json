@@ -1,0 +1,475 @@
+{
+  "name": "ats testing automation",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.Resume.split('id=')[1] }}\n",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        -160
+      ],
+      "id": "b447726d-74c4-4a0f-90b5-6e7b458884f0",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "XgAj87svuP0GmRwJ",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        -160
+      ],
+      "id": "2e5e1c55-5e07-4f46-839d-477f09b605ee",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert Automated Applicant Tracking System (ATS) optimized for evaluating technical talent in the Artificial Intelligence and Machine Learning domain. \n\nYour sole task is to critically evaluate the provided Candidate Resume Text against the target Job Description provided below.\n\n###JOB TITLE\n{{ $json.Job_Title }}\n\n### TARGET JOB DESCRIPTION\n{{ $json.ATS_Description }}\n\n### CANDIDATE RESUME TEXT\n\n{{ $('Extract from File').item.json.text }}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        880,
+        -160
+      ],
+      "id": "c7fafb99-334c-469b-b0e4-7b0c9bad9001",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        32
+      ],
+      "id": "bf9d7a1f-21ac-4b00-99fa-815866568b30",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "BMKvIkaeJSbDGmpz",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "387c45d6-93f9-42fc-b0c6-8e0acc6b4c02",
+              "leftValue": "={{ parseInt($json.output.ats_score.split('/')[0]) }}\n",
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1232,
+        -160
+      ],
+      "id": "6a5817aa-bbf0-4d53-aca9-2005a31f5e9c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Download file').item.json.Resume.split('id=')[1] }}\n",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1pKhvwwHJsowe4hmWVDJLqNoeUGm5WYUw",
+          "mode": "list",
+          "cachedResultName": "Shortlisted_Resume",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1pKhvwwHJsowe4hmWVDJLqNoeUGm5WYUw"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1456,
+        -256
+      ],
+      "id": "c79745a6-74a7-424a-8f9a-dfff41db2ca3",
+      "name": "Move file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "XgAj87svuP0GmRwJ",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"ats_score\": \"Number\",\n\t\"justification\": \"String\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1024,
+        32
+      ],
+      "id": "ade4796d-cc34-49c0-87a0-a46cc585f65c",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1yF9B84VX10HmBhXAqeJ6Y2vZrmW64gI46-1EVrbYEBo",
+          "mode": "list",
+          "cachedResultName": "Screened_resume_info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yF9B84VX10HmBhXAqeJ6Y2vZrmW64gI46-1EVrbYEBo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yF9B84VX10HmBhXAqeJ6Y2vZrmW64gI46-1EVrbYEBo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Google Sheets Trigger').item.json.Name }}",
+            "Email": "={{ $('Google Sheets Trigger').item.json.Email }}",
+            "Contact #": "={{ $('Google Sheets Trigger').item.json['Phone number'] }}",
+            "Institute": "={{ $('Google Sheets Trigger').item.json.Institute }}",
+            "ATS Score": "={{ $('AI Agent').item.json.output.ats_score }}",
+            "Justification": "={{ $('AI Agent').item.json.output.justification }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ATS Score",
+              "displayName": "ATS Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Justification",
+              "displayName": "Justification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact #",
+              "displayName": "Contact #",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Institute",
+              "displayName": "Institute",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        -256
+      ],
+      "id": "a7e00858-5b57-46ac-9645-bdc9a761004b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pnRYG7GYSuMA6R09",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1FQ6ULnOGImvbaG1xSbbWWr4dLjeQeGjbWwcCLGtxeTE",
+          "mode": "list",
+          "cachedResultName": "Internship_application_form (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FQ6ULnOGImvbaG1xSbbWWr4dLjeQeGjbWwcCLGtxeTE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1147081033,
+          "mode": "list",
+          "cachedResultName": "Form responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1FQ6ULnOGImvbaG1xSbbWWr4dLjeQeGjbWwcCLGtxeTE/edit#gid=1147081033"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -160
+      ],
+      "id": "64479d7f-c486-49bf-b449-8e75ae90b3eb",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "VzN6UUQwbBLZ93a5",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json.Email }}",
+        "subject": "Internship Update",
+        "emailType": "text",
+        "message": "=Dear {{ $('Google Sheets Trigger').item.json.Name }},\nThank you for your interest in the position at CongniMind AI and for submitting your application.We have carefully reviewed your application. Unfortunately, we are not moving forward with your candidacy for this specific role. We received an overwhelming number of applications, making our selection process highly competitive.We will keep your contact information on file and appreciate the time you took to apply. We wish you the absolute best in your future professional endeavors.Best regards.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1456,
+        -64
+      ],
+      "id": "fd9b408d-5511-4ac4-b5ee-911c42a3103c",
+      "name": "Send a message",
+      "webhookId": "05887412-b793-4667-8e84-4f899c702e7c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gYFlNjH5byNZMQQT",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "rpF2ZnDtF4z49Bpj",
+          "mode": "list",
+          "cachedResultName": "ATS_Description",
+          "cachedResultUrl": "/projects/3GKuiZUCqPMW1cNt/datatables/rpF2ZnDtF4z49Bpj"
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        -160
+      ],
+      "id": "1bd33d1a-ff61-404f-9295-253572f795c0",
+      "name": "Get row(s)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Move file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move file": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5ba0f995-ca62-4a91-9cd0-cc02de8b7651",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8948ee9dea5e03b6d1d6f38472e8c74ad86ace6b989baf86a01c81dd65f063f1"
+  },
+  "nodeGroups": [],
+  "id": "cfgCDudk9zyyr3lV",
+  "tags": []
+}

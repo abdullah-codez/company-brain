@@ -1,0 +1,177 @@
+{
+  "name": "job-post-auto-Gdrive",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "post-job",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8825f150-2dc7-49ae-80c4-a2ff3b6a511f",
+      "name": "Webhook",
+      "webhookId": "00a1420e-5193-49e5-aeba-7408fb8d84e2"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=Title : {{ $('Webhook').item.json.body.title }}\nDecription : {{ $('Webhook').item.json.body.description }}",
+        "options": {},
+        "files": {
+          "values": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3d4a7a39-dbf5-442e-9be3-16114b2a8e33",
+      "name": "Discord",
+      "webhookId": "c1097ea9-a47f-496a-83fc-53a2a167bb6c",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "izZHdtgVoc0GP4Vi",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1d5helSPx3D-1lVrpibCsEF4k_bMuCYHR",
+          "mode": "list",
+          "cachedResultName": "WeAreHiring.jpg",
+          "cachedResultUrl": "https://drive.google.com/file/d/1d5helSPx3D-1lVrpibCsEF4k_bMuCYHR/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "41c182ce-d380-4a91-9084-90b6319c7a4d",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "XgAj87svuP0GmRwJ",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "rpF2ZnDtF4z49Bpj",
+          "mode": "list",
+          "cachedResultName": "ATS_Description",
+          "cachedResultUrl": "/projects/3GKuiZUCqPMW1cNt/datatables/rpF2ZnDtF4z49Bpj"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job_Title": "={{ $('Webhook').item.json.body.title }}",
+            "ATS_Description": "={{ $('Webhook').item.json.body.ats_criteria }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job_Title",
+              "displayName": "Job_Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ATS_Description",
+              "displayName": "ATS_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        0
+      ],
+      "id": "5ca4f26b-9107-4a56-8bb4-90bf3c68662d",
+      "name": "Insert row"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "92e4f398-272b-476d-a650-43e5bee657b9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8948ee9dea5e03b6d1d6f38472e8c74ad86ace6b989baf86a01c81dd65f063f1"
+  },
+  "nodeGroups": [],
+  "id": "t4p9p0noJlQ4vlMN",
+  "tags": []
+}
