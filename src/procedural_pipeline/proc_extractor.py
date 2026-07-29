@@ -30,14 +30,20 @@ except ImportError:
 load_dotenv()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY")
+GDRIVE_PROJECT_PATH = os.getenv("GDRIVE_PROJECT_PATH")
 
 if not OPENROUTER_API_KEY or not GOOGLE_API_KEY:
     raise ValueError("❌ Error: Both OPENROUTER_API_KEY and GOOGLE_API_KEY must be in the .env file.")
+if not GDRIVE_PROJECT_PATH:
+    raise ValueError("❌ Error: GDRIVE_PROJECT_PATH must be in the .env file.")
 
-INPUT_DIR = Path(r"G:\My Drive\CompanyBrainProject\extracted_data")
-OUTPUT_DIR = Path(r"C:\Users\ADVANCE COMPUTERS\Desktop\company-brain-v3\src\procedural_pipeline\extracted_procedures")
+# INPUT: Dynamically built from the .env variable
+INPUT_DIR = Path(GDRIVE_PROJECT_PATH) / "extracted_data"
+
+# OUTPUT: Dynamically built relative to this script's location
+current_dir = Path(__file__).parent
+OUTPUT_DIR = current_dir / "extracted_procedures"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
 # ==========================================
 # 2. DATA SCHEMAS
 # ==========================================

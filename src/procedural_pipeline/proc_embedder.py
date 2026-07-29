@@ -6,7 +6,7 @@ import time
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
-
+from pathlib import Path
 # ==========================================
 # 1. CONFIGURATION
 # ==========================================
@@ -18,7 +18,8 @@ EMBED_MODEL = "nvidia/llama-nemotron-embed-vl-1b-v2:free"
 COLLECTION_NAME = "procedural_library_v3"
 
 # Updated to point to the new JSON file
-JSON_PATH = r"C:\Users\ADVANCE COMPUTERS\Desktop\company-brain-v3\src\procedural_pipeline\extracted_procedures\extracted_skills_raw_v2.json"
+current_dir = Path(__file__).parent
+JSON_PATH = current_dir / "extracted_procedures" / "extracted_skills_raw_v2.json"
 
 BATCH_SIZE = 20 
 
