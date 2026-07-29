@@ -57,43 +57,57 @@ def retrieve_parent_texts(parent_ids: set) -> list:
     
     return [row[0] for row in results]
 
-def generate_answer(query: str, context_blocks: list) -> str:
-    """Builds a layout-enforced system instructions prompt for clean Markdown rendering."""
+# ==========================================
+# 2. Local Database & Generation Logic
+# ==========================================
+
+def generate_answer(chat_history: list, context_blocks: list) -> str:
+    """Builds a layout-enforced system instructions prompt WITH conversational memory."""
     compiled_context = "\n\n--- NEXT SECTION ---\n\n".join(context_blocks)
+    
+    # Format the chat history into a readable string for the LLM
+    history_text = ""
+    for msg in chat_history[:-1]: # Everything except the very last question
+        role = "User" if msg["role"] == "user" else "Company Brain"
+        history_text += f"{role}: {msg['content']}\n"
+        
+    latest_query = chat_history[-1]["content"]
     
     system_prompt = f"""
     You are 'Company Brain', an expert enterprise assistant. 
-    Your task is to answer the user's question based strictly and exclusively on the provided context below.
+    Your task is to answer the user's latest question based strictly and exclusively on the provided context below.
     
     CRITICAL RULES:
     1. If the answer cannot be found in the provided context, you MUST politely state: "I'm sorry, but I don't have enough information in my current documents to answer that."
     2. Do NOT hallucinate, guess, or use outside internet knowledge.
     3. Synthesize the context into a clear, readable answer.
-    4. TABLE FORMATTING: If the context contains tabular data, you MUST format it using strict, standard Markdown table syntax. Ensure columns are properly separated by single pipes `|` and include a valid header separator `|---|---|`. Do not output raw text spacing.
+    4. TABLE FORMATTING: If the context contains tabular data, format it using strict Markdown table syntax.
+    
+    <CONVERSATION_HISTORY>
+    {history_text if history_text else "No previous history."}
+    </CONVERSATION_HISTORY>
     
     <CONTEXT>
     {compiled_context}
     </CONTEXT>
     
-    User Question: {query}
+    Latest User Question: {latest_query}
     """
     
     response = llm_model.generate_content(system_prompt)
     return response.text
 
 # ==========================================
-# 3. Main RAG Execution Loop
-# ==========================================
-# ==========================================
 # 3. API Execution Function (NEW)
 # ==========================================
-def get_rag_response(query: str) -> dict:
+def get_rag_response(chat_history: list) -> dict:
     """Headless RAG execution for the FastAPI backend."""
     try:
-        # 1. Embed query
-        query_vector = get_query_embedding(query)
+        # 1. Extract just the latest query for the vector search
+        latest_query = chat_history[-1]["content"]
         
-        # 2. Broad Vector Search
+        # 2. Embed query & Search
+        query_vector = get_query_embedding(latest_query)
         search_response = qdrant.query_points(
             collection_name=COLLECTION_NAME,
             query=query_vector,
@@ -105,9 +119,9 @@ def get_rag_response(query: str) -> dict:
         if not qdrant_hits:
             return {"answer": "I'm sorry, but I couldn't find any documents matching your query.", "sources": []}
             
-        # 3. Rerank
+        # 3. Rerank (using the latest query)
         documents_to_rerank = [hit.payload.get("text", "") for hit in qdrant_hits]
-        rerank_results = get_reranked_results(query, documents_to_rerank)
+        rerank_results = get_reranked_results(latest_query, documents_to_rerank)
         rerank_results.sort(key=lambda x: x.get("relevance_score", 0), reverse=True)
         top_5_reranked = rerank_results[:5]
         
@@ -120,9 +134,7 @@ def get_rag_response(query: str) -> dict:
             p_id = payload.get("parent_id")
             if p_id:
                 parent_ids.add(p_id)
-                # If you stored a filename/source in payload, extract it here. 
-                # Otherwise, fallback to parent_id
-                doc_source = payload.get("source", f"Document ID: {p_id}")
+                doc_source = payload.get("source_file", f"Document ID: {p_id}")
                 if doc_source not in sources:
                     sources.append(doc_source)
                     
@@ -131,8 +143,8 @@ def get_rag_response(query: str) -> dict:
         if not context_blocks:
             return {"answer": "I found matching fragments but failed to resolve the parent documents.", "sources": []}
             
-        # 5. Generate Answer
-        final_answer = generate_answer(query, context_blocks)
+        # 5. Generate Answer (Pass the WHOLE history to the LLM)
+        final_answer = generate_answer(chat_history, context_blocks)
         
         return {
             "answer": final_answer,
@@ -142,7 +154,6 @@ def get_rag_response(query: str) -> dict:
     except Exception as e:
         print(f"Pipeline Error: {e}")
         return {"answer": f"An internal error occurred: {str(e)}", "sources": []}
-
 
 # ==========================================
 # 4. Main RAG Execution Loop (Updated for CLI testing)
