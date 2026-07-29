@@ -93,3 +93,6 @@ legacy-versions/**/handbook_source/
 temp_*.txt
 temp_*.json
 *.json
+
+!config.example.json
+!integrations/n8n/*.json

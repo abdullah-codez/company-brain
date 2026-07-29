@@ -3,8 +3,9 @@ services:
     image: postgres:15
     container_name: company-brain-pg-v3
     environment:
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin_password
+      # 👇 Now Docker pulls these from your .env file!
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: doc_store_v3
     ports:
       - "5434:5432"  # 🆕 Port 5434 for v3 isolation
