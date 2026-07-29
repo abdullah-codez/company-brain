@@ -285,7 +285,7 @@ def render_automations():
         st.divider()
         if st.button("🛠️ Request Integration / Contact Developer"):
             # This is where you would eventually hook up a webhook to Jira/Trello
-            st.success("Request logged! A high-priority ticket has been assigned to Muhammad Abdullah Iftikhar to build the missing n8n/API integrations for this workflow.")
+            st.success("Request logged!")
             
     
     # ------------------------------------------
