@@ -1,0 +1,6 @@
+{
+  "n8n_job_posting_webhook": "http://localhost:5678/webhook/post-job",
+  "n8n_assessment_webhook": "http://localhost:5678/webhook/assessment-email",
+  "n8n_custom_email_webhook": "http://localhost:5678/webhook/custom-email"
+
+}
