@@ -18,11 +18,12 @@ class ChatRequest(BaseModel):
 @router.post("/query")
 async def chat_query(request: ChatRequest):
     try:
-        # 1. Grab the latest question from the frontend payload
-        user_query = request.messages[-1].content
+        # 1. Pass the ENTIRE message history to the RAG pipeline
+        # We convert the Pydantic objects to a list of dicts for easier handling
+        chat_history = [{"role": msg.role, "content": msg.content} for msg in request.messages]
         
         # 2. Run the actual database retrieval pipeline
-        pipeline_output = get_rag_response(user_query)
+        pipeline_output = get_rag_response(chat_history)
         
         # 3. Return exact schema Streamlit expects
         return {
