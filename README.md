@@ -4,6 +4,7 @@
 Company Brain V3 is a dual-pipeline AI system that combines Retrieval-Augmented Generation (RAG) with multi-agent workflow execution. Unlike standard RAG systems that only answer questions, this architecture dynamically extracts standard operating procedures (SOPs) from raw policy text and executes them as automated workflows using a LangGraph state machine.
 Information retrieval (Conversational) and task execution (Procedural) are strictly decoupled to prevent logic cross-contamination.
 
+**Note:** The default text data included in this repository is a demo corpus sourced from GitLab's public employee handbook.
 ## 2. System Architecture
 
 ### 1. Conversational Q&A Pipeline
