@@ -57,11 +57,12 @@ async def approve_step(request: ApproveStepRequest):
     
     # 🛡️ Capability Gatekeeper Whitelist
     ALLOWED_KEYS = {
-        "hr_approval_status", 
-        "procedural_json", 
-        "custom_email_draft",
-        "assessment_link" 
-    }
+    "hr_approval_status",
+    "procedural_json",
+    "custom_email_draft",
+    "assessment_test_link",
+    "current_step_index",
+}
     
     # Filter the incoming dictionary to only include allowed keys
     safe_updates = {
