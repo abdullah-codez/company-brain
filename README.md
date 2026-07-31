@@ -5,6 +5,259 @@ Company Brain V3 is a dual-pipeline AI system that combines Retrieval-Augmented 
 Information retrieval (Conversational) and task execution (Procedural) are strictly decoupled to prevent logic cross-contamination.
 
 **Note:** The default text data included in this repository is a demo corpus sourced from GitLab's public employee handbook.
+
+# Project Setup Guide
+
+Follow the steps below to set up the project on your local machine, prepare the databases, ingest the required data, configure automations, and launch the application.
+
+---
+
+# Phase 1: Environment & Services Setup
+
+## 1. Clone the Repository
+
+```bash
+git clone <your-repository-url>
+cd company-brain-v3
+```
+
+## 2. Create and Activate a Virtual Environment
+
+### Windows
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+## 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## 4. Start the Databases
+
+Launch PostgreSQL and Qdrant using Docker Compose.
+
+```bash
+docker-compose up -d
+```
+
+---
+
+# Phase 2: Configuration & Data Preparation
+
+## 1. Configure Environment Variables
+
+Create a `.env` file in the project root (or copy `.env.example`) and configure the required environment variables.
+
+```env
+POSTGRES_PASSWORD=admin_password
+GDRIVE_PROJECT_PATH=CompanyBrainProject
+
+# Add your API keys
+GEMINI_API_KEY=
+OPENROUTER_API_KEY=
+N8N_WEBHOOK_URL=
+```
+
+---
+
+## 2. Prepare the Data Directory
+
+Create the following folder structure inside your Google Drive:
+
+```text
+CompanyBrainProject/
+└── raw_data/
+```
+
+Place the following files inside `raw_data`:
+
+- The PDF(s) you want to ingest.
+- A recruitment image named **Hiring** (e.g. `Hiring.png` or `Hiring.jpg`) used by the recruitment automation workflow.
+
+---
+
+# Phase 3: Pipeline Execution
+
+Run the ingestion pipelines in the following order.
+
+---
+
+## Conversational Pipeline
+
+Generate embeddings and populate the conversational knowledge base.
+
+```bash
+python src/conversational_pipeline/embedder.py
+```
+
+Verify retrieval:
+
+```bash
+python src/conversational_pipeline/retrieval.py
+```
+
+---
+
+## Procedural Pipeline
+
+### Step 1: Extract Procedures
+
+```bash
+python src/procedural_pipeline/proc_extractor.py
+```
+
+---
+
+### Step 2: Replace the Generated JSON with Mock Data
+
+Open the generated file:
+
+```text
+extracted_skills_raw_v2.json
+```
+
+Replace its contents with the following JSON:
+
+```json
+{
+  "skill_name": "Internal Job Application Process",
+  "description": "End-to-end automated process for managing internal vacancies, from broadcasting the job to current team members through to scheduling interviews.",
+  "trigger": "HR initiates an internal hiring drive for a vacant position.",
+  "prerequisites": [
+    "Finalized internal job description",
+    "Active employee directory data"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "title": "Broadcast Internal Vacancy",
+      "desc": "Post the internal job vacancy description, requirements, and application link to the company-wide internal communication channels.",
+      "evaluation_criteria": null,
+      "condition": null,
+      "actor": "HR Automations Agent",
+      "system_or_tool": "n8n_discord"
+    },
+    {
+      "step_number": 2,
+      "title": "Dispatch Application & Assessments",
+      "desc": "Upon receiving initial interest from a team member, send the automated email containing the internal application form and preliminary competency assessment link.",
+      "evaluation_criteria": null,
+      "condition": "Team member requests application",
+      "actor": "HR Automations Agent",
+      "system_or_tool": "n8n_email"
+    },
+    {
+      "step_number": 3,
+      "title": "Filter Internal Submissions",
+      "desc": "Review submitted application forms and preliminary assessment scores to ensure the internal candidate meets the baseline transition criteria.",
+      "evaluation_criteria": "All required fields completed; assessment scores meet acceptable baseline.",
+      "condition": null,
+      "actor": "HR Manager",
+      "system_or_tool": "easyevaluate_api"
+    },
+    {
+      "step_number": 4,
+      "title": "Send Interview Schedule",
+      "desc": "Compare passed candidate availability with interviewers' working hours and dispatch a custom email containing the calendar invite and interview guide.",
+      "evaluation_criteria": "Availability matches interviewers' working hours; invite successfully sent.",
+      "condition": "Candidate passes evaluation filter",
+      "actor": "HR Automations Agent",
+      "system_or_tool": "n8n_custom_email"
+    }
+  ],
+  "edge_cases": [
+    {
+      "condition": "Candidate fails baseline assessment",
+      "resolution": "Dispatch polite rejection email encouraging future internal applications."
+    },
+    {
+      "condition": "No availability match found",
+      "resolution": "Trigger manual HR intervention to find alternative times directly with the candidate."
+    }
+  ],
+  "source_reference": "Adapted from GitLab Handbook: Promotions & Transfers"
+}
+```
+
+---
+
+### Step 3: Generate Embeddings
+
+```bash
+python src/procedural_pipeline/proc_embedder.py
+```
+
+---
+
+### Step 4: Verify Retrieval
+
+```bash
+python src/procedural_pipeline/proc_retrieval.py
+```
+
+---
+
+# Phase 4: Configure n8n Workflows
+
+1. Open your n8n instance.
+2. Navigate to the `integrations/n8n/` directory in this repository.
+3. Open each workflow `.json` file.
+4. Copy its contents.
+5. Create a new workflow in n8n and paste the JSON.
+6. Configure the required credentials:
+   - Google Authentication
+   - Discord Connection
+7. Activate each workflow.
+
+---
+
+# Phase 5: Launch the Application
+
+## 1. Start the FastAPI Backend
+
+Open a new terminal, activate the virtual environment, and run:
+
+```bash
+fastapi dev src/backend/main.py
+
+# OR
+
+uvicorn src.backend.main:app --reload
+```
+
+---
+
+## 2. Start the Streamlit Frontend
+
+Open another terminal, activate the virtual environment, and run:
+
+```bash
+streamlit run src/frontend/app.py
+```
+
+---
+
+## 3. Access the Application
+
+Open your browser and navigate to:
+
+```text
+http://localhost:8501
+```
+
+You can now interact with the Company Brain application through the Streamlit interface.
+
 ## 2. System Architecture
 
 ### 1. Conversational Q&A Pipeline
