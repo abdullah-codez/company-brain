@@ -1,0 +1,1 @@
+After processing, raw pdf/pptx get transferred here from raw_data folder.
