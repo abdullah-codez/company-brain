@@ -1,6 +1,11 @@
 from automations.recruitment.state import RecruitmentState
 #its purpose it to take result from assesment site, and store it in Gdrive, if tool not found, it will notify.
 
+# NOTE: While the architecture documents describe this node as the primary tool executor, 
+# in the current implementation, it is specifically scoped to handle the "tool missing" 
+# fallback case and gracefully halt execution.
+
+
 def dynamic_worker_node(state: RecruitmentState) -> dict:
     step_idx = state.get("current_step_index", 1)
     procedure = state.get("procedural_json", {})
